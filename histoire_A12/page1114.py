@@ -6,7 +6,7 @@ import os
 def page1114(gameState: dict) -> int:
     res = -2
 
-    os.system("cls") #permet de faire une séparation entre l'introduction et le début de la partie
+    os.system("cls") #permet de faire une sï¿½paration entre l'introduction et le dï¿½but de la partie
     interface.interface()
     action : str = ""
 

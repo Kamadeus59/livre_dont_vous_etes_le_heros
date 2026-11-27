@@ -1,3 +1,4 @@
+from OUTILS.affichage_texte import afficher
 PNJ_dialogues : dict = {
     "Mia" : {
         "introduction" : ["bonjour !",
@@ -31,14 +32,17 @@ def dialoguer_avec_PNJ(nom:str,gameState):
     while Conversation_en_cours:
         print()
         print(f"----------->                {nom} :    ",end ="")
-        print(PNJ[Stade_de_la_conversation][0])
+        afficher([PNJ[Stade_de_la_conversation][0]],0.05)
         print()
 
         #obtenir tous les choix possibles
         choix_possibles = []
         un_seul_choix = len(PNJ[Stade_de_la_conversation])==2
         if un_seul_choix: #cas où on peut juste aller à la suite
-            print("    Entrée pour continuer")
+            if PNJ[Stade_de_la_conversation][1][0]=="":
+                print("    Entrée pour continuer")
+            else:
+                print(PNJ[Stade_de_la_conversation][1][0])
         else:
             for choix in range(1,len(PNJ[Stade_de_la_conversation])):
                 choix_possibles.append(str(choix))
@@ -66,7 +70,7 @@ def dialoguer_avec_PNJ(nom:str,gameState):
             if PNJ[Stade_de_la_conversation][int(Choix_de_l_utilisateur)][0] != "":
                 print()
                 print(f"----------->                {gameState["nom"]} :    ",end ="")
-                print(PNJ[Stade_de_la_conversation][int(Choix_de_l_utilisateur)][0])
+                afficher([PNJ[Stade_de_la_conversation][int(Choix_de_l_utilisateur)][0]],0.05)
                 print()
             Stade_de_la_conversation = PNJ[Stade_de_la_conversation][int(Choix_de_l_utilisateur)][1]
 
