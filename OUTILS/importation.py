@@ -14,4 +14,5 @@ from OUTILS import map
 from OUTILS import personnages_non_joueurs
 from OUTILS.map import narrateur
 from OUTILS.map import move
+from OUTILS import strings
 import os

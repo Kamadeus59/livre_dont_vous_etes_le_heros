@@ -5,34 +5,37 @@ for i in range(2,145):
         number = "10"+str(i)
     elif i<1000:
         number = "1"+str(i)
-    open(f"page{number}.py", "w").write(
+    open(f"page{number}.py", "w",encoding="utf-8").write(
 f"""
-from OUTILS.importation import *
+
+from OUTILS.importation import * #Import toutes nos dépendances en une ligne. (voir fichier OUTILS/importation.py)
 
 def page{number}(gameState: dict) -> int:
-    res = -2
+    res = -2 #Valeur par défaut de res
 
-    os.system("cls") #permet de faire une séparation entre l'introduction et le début de la partie
-    interface.interface()
+    os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
+    interface.interface() #Afficher l'interface par défaut
     
-    action : str = ""
+    action : str = "" #Initialiser le choix de l'utilisateur
 
-    narrateur(gameState)
+    narrateur(gameState) #Afficher la narration
 
 
-    interface_fonctionne = True
+    interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
-        action = str(input(""))
-        if action == "I" or action == "i":
+        action = str(input(strings.Input()))    #Récupérer le choix du joueur
+        if action == "I" or action == "i":          #Afficher l'inventaire
             interface.ouvrir_inventaire(gameState)
-        elif action =="M" or action =="m":
+        elif action =="M" or action =="m":#Afficher la carte
             interface.ouvrir_map(gameState)
-        elif action == "D" or action == "d":
+        elif action == "D" or action == "d":#Se déplacer sur la carte
             res, deplacement_reussi = move(gameState,gameState["ID_map"])
             if deplacement_reussi:
                 interface_fonctionne = False
-        else:
-            print("Appuyer sur une touche valable")
+        elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
+            interface.interface()
+        else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
+            ascii_attention.choix_non_valide()
     
     return res
 """)
