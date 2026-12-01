@@ -2,7 +2,7 @@ def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     gameState: dict = {
         "nom": '',
-        "inventaire": ["TEST"],
+        "inventaire": ['épée en bois'],
         "map" : [],
         "position" : (2,11), # postion[0] = Y, postion[1] = X /// 1002 = [1,2]
         "ancienne position":(2,11),
