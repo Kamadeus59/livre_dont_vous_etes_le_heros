@@ -100,8 +100,6 @@ def narrateur(gameState):
         7 : "la rivière"
     }
 
-
-    print(gameState["ancienne position"])
     ancien_biome = noms_de_biomes_entrant[map_de_biomes[gameState["ancienne position"][1]][gameState["ancienne position"][0]]]
     nouveau_biome = noms_de_biomes_sortant[map_de_biomes[gameState["position"][1]][gameState["position"][0]]]
 

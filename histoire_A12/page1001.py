@@ -21,6 +21,9 @@ def page1001(gameState: dict) -> int:
             res, deplacement_reussi = map.move(gameState,gameState["ID_map"])
             if deplacement_reussi:
                 interface_fonctionne = False
+        elif action =="C" or action =="c":
+            res = gameState["ID_map"]
+            combat.combat(gameState, "goblin")
         else:
             print("Appuyer sur une touche valable")
     

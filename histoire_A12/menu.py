@@ -2,10 +2,11 @@ def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     gameState: dict = {
         "nom": '',
-        "inventaire": ["TEST"],
+        "inventaire": ['épée en bois'],
         "map" : [],
-        "position" : (1,1), # postion[0] = Y, postion[1] = X /// 1002 = [1,2]
-        "ancienne position":(1,1),
+        "capacités" : ["Attaque rapide"],
+        "position" : (2,11), # postion[0] = X, postion[1] = Y /// 1002 = [1,2]
+        "ancienne position":(2,11),
         "ID_map" : 1001 #l'id de la tuile sur laquelle on est. Départ : 1001 
     }
     iteration_page = 1
