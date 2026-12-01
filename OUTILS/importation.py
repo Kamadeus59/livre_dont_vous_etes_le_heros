@@ -11,3 +11,6 @@ from OUTILS import interface
 from OUTILS import inventaire
 from OUTILS import map
 from OUTILS import personnages_non_joueurs
+from OUTILS.map import narrateur
+from OUTILS.map import move
+import os

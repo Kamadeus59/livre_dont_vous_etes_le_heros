@@ -1,13 +1,12 @@
 
-from OUTILS.map import *
-from OUTILS import interface
-import os
+from OUTILS.importation import *
 
 def page1094(gameState: dict) -> int:
     res = -2
 
     os.system("cls") #permet de faire une séparation entre l'introduction et le début de la partie
     interface.interface()
+    
     action : str = ""
 
     narrateur(gameState)

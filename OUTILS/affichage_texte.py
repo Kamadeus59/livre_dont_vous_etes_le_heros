@@ -11,6 +11,7 @@ def afficher(texte: str, speed = 0.02) -> None:
                 time.sleep(speed) #permet un petit temps d'attente entre chaque caractere des mots 
             print(" ", end="", flush=True)
             if mot[-1] in [".", "!", "?"]:
-                time.sleep(0.1)
+                time.sleep(0.5)
             time.sleep(0.01)
+        print()
         

@@ -1,15 +1,12 @@
 
-from OUTILS.map import *
-from OUTILS import interface
-import os
+from OUTILS.importation import *
 
 def page1004(gameState: dict) -> int:
     res = -2
 
-    os.system("cls") #permet de faire une sï¿½paration entre l'introduction et le dï¿½but de la partie
-
+    os.system("cls") #permet de faire une séparation entre l'introduction et le début de la partie
+    interface.interface()
     
-
     action : str = ""
 
     narrateur(gameState)
@@ -26,7 +23,6 @@ def page1004(gameState: dict) -> int:
             res, deplacement_reussi = move(gameState,gameState["ID_map"])
             if deplacement_reussi:
                 interface_fonctionne = False
-
         else:
             print("Appuyer sur une touche valable")
     

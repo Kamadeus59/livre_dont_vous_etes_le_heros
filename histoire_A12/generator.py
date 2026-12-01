@@ -7,15 +7,14 @@ for i in range(2,145):
         number = "1"+str(i)
     open(f"page{number}.py", "w").write(
 f"""
-from OUTILS.map import *
-from OUTILS import interface
-import os
+from OUTILS.importation import *
 
 def page{number}(gameState: dict) -> int:
     res = -2
 
     os.system("cls") #permet de faire une séparation entre l'introduction et le début de la partie
     interface.interface()
+    
     action : str = ""
 
     narrateur(gameState)
