@@ -17,53 +17,99 @@ def creer_encadre(texte, largeur):
 
     return [haut, milieu, bas]
 
-def actions_autorises(liste):
-    map_box = creer_encadre("\033[36mMAP ( M )\033[0m", 18)
-    deplacement_box = creer_encadre("\033[31mSE DEPLACER ( D )\033[0m", 54)
-    inventaire_box = creer_encadre(" \033[38;5;94mINVENTAIRE ( I )\033[0m", 24)
-    action_possible_box = creer_encadre("\033[32mACTION POSSIBLE ( A )\033[0m", 54)
 
-    dic_actions = {
-        "1": map_box,
-        "2": deplacement_box,
-        "3": inventaire_box,
-        "4": action_possible_box
-    }
-
-    liste_rendu = []
-    for valeur in liste:
-        liste_rendu.append(dic_actions[valeur])
-    return liste_rendu
-        
-        
-
-
-def afficher_menu(options=[]):
+def afficher_menu(options=None):
     '''
     Affiche le menu selon les actions autorisées.
     '''
+    if options is None:
+        options = []
 
-    if options == []:
-        options = ["1", "2", "3", "4"]
+    options = options.copy()
 
-    actions = actions_autorises(options)
+    for x in ("1", "2", "3"):
+        if x not in options:
+            options.append(x)
 
-    # On récupère les encadrés dans leur ordre d'origine.
-    dic_actions = {
-        "1": creer_encadre("\033[36mMAP ( M )\033[0m", 18),
-        "2": creer_encadre("\033[31mSE DEPLACER ( D )\033[0m", 54),
-        "3": creer_encadre(" \033[38;5;94mINVENTAIRE ( I )\033[0m", 24),
-        "4": creer_encadre("\033[32mACTION POSSIBLE ( A )\033[0m", 54)
+    textes = { #Dictionnaire des actions possibles
+        "1": "\033[36mMAP ( M )\033[0m",
+        "2": "\033[31mSE DEPLACER ( D )\033[0m",
+        "3": " \033[38;5;94mINVENTAIRE ( I )\033[0m",
+        "4": "\033[32mACTION POSSIBLE ( A )\033[0m",
+        "5": "\033[34mOBSERVER SES ALENTOURS ( B )\033[0m",
     }
 
-    # ACTION POSSIBLE au-dessus si elle est autorisée.
-    if "4" in options:
-        for ligne in dic_actions["4"]:
-            print(" " * 22 + ligne)
+    largeurs = { #Dictionnaire des largeurs de bases
+        "1": 20,
+        "2": 54,
+        "3": 26,
+        "4": 54,
+        "5": 40
+    }
 
-    # Les trois autres encadrés côte à côte.
-    autres = [dic_actions[x] for x in options if x in ("1", "2", "3")]
+    largeur_max = 108 # largeur max possible
+
+    # On récupère uniquement les actions supplémentaires.
+    liste_actions = []
+    for action_demande in options:
+        if action_demande in textes and action_demande not in ("1", "2", "3"):
+            liste_actions.append(action_demande)
+
+    # Répartition des actions sur plusieurs lignes.
+    groupes = [] #Groupe de lignes, permet de revenir à la ligne si trop de cases dans une ligne
+    ligne = []
+    largeur_ligne = 0
+
+    # On ajoute chaque actions 
+    for action in liste_actions:
+        largeur = largeurs[action]
+        if ligne != []:
+            largeur_ajout = largeur + 4 #Espace entre deux cases
+        else:
+            largeur_ajout = largeur
+        if largeur_ligne + largeur_ajout > largeur_max:
+            groupes.append(ligne)
+            ligne = []
+            largeur_ligne = 0
+            largeur_ajout = largeur
+        ligne.append(action)
+        largeur_ligne += largeur_ajout
+
+    if ligne != []:
+        groupes.append(ligne)
+
+    # Affichage des actions supplémentaires.
+    for ligne in groupes:
+        largeur_ligne = 0
+        for x in ligne:
+            largeur_ligne += largeurs[x]
+        largeur_ligne += (len(ligne) - 1) * 4
+        
+        # On agrandit le dernier encadré pour remplir la ligne.
+        derniere_largeur = largeur_max - largeur_ligne
+        encadres = []
+        for cases in ligne:
+            largeur = largeurs[x]
+            if cases == ligne[-1]:
+                largeur += derniere_largeur
+            encadres.append(creer_encadre(textes[cases], largeur))
+
+        for i in range(3):
+            ligne = []
+            for box in encadres:
+                ligne.append(box[i])
+            print("    ".join(ligne))
+
+    # Affichage des trois encadrés principaux EN DERNIER.
+    principaux = []
+
+    for x in ("1", "2", "3"):
+        principaux.append(creer_encadre(textes[x], largeurs[x]))
 
     for i in range(3):
-        print("    ".join(box[i] for box in autres))
+        ligne = []
 
+        for box in principaux:
+            ligne.append(box[i])
+
+        print("    ".join(ligne))

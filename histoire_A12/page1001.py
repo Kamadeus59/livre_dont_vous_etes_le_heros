@@ -5,7 +5,7 @@ def page1001(gameState: dict) -> int:
     res = -2
 
     os.system("cls") #permet de faire une séparation entre l'introduction et le début de la partie
-    interface.interface()
+    interface.interface(["4", "5"])
     action : str = ""
 
     map.narrateur(gameState)

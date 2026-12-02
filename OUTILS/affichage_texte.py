@@ -13,4 +13,4 @@ def affichage_texte(texte: str) -> None:
             if mot[-1] in [".", "!", "?"]:
                 time.sleep(0.01)
             time.sleep(0.01)
-        print()
+        print() #retour à la ligne
