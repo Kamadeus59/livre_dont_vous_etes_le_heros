@@ -107,3 +107,9 @@ def narrateur(gameState):
         print(f"Vous êtes toujours dans {nouveau_biome}")
     else:
         print(f"Vous quittez {ancien_biome} et arrivez dans {nouveau_biome}")
+
+def nom_page_courante(gameState):
+    map = gameState["map"]
+    positionX = gameState["position"][1]
+    positionY = gameState["position"][0]
+    return (map[positionX][positionY])

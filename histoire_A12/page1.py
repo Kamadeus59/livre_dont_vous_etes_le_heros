@@ -10,6 +10,6 @@ def page1(gameState: dict) -> int:
     nom: str = input("Quel est votre nom ? ")
     gameState["nom"] = nom
     
-    res = 1001
+    res = 1122
 
     return res
