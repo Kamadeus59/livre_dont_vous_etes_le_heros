@@ -1,11 +1,11 @@
 from ASCII import ascii_interface
 from OUTILS import map
 from OUTILS import inventaire
-def interface():
+def interface(options):
     '''
     Affiche l'interface du jeu.
     '''
-    ascii_interface.afficher_menu()
+    ascii_interface.afficher_menu(options)
     #afficher le menu
     validAnswer = False
 

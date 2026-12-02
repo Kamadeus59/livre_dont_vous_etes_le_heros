@@ -4,7 +4,7 @@ def menu() -> dict:
         "nom": '',
         "inventaire": ['épée en bois'],
         "map" : [],
-        "position" : (2,11), # postion[0] = Y, postion[1] = X /// 1002 = [1,2]
+        "position" : (2,11), # postion[0] = X, postion[1] = Y /// 1002 = [1,2]
         "ancienne position":(2,11),
         "ID_map" : 1001, #l'id de la tuile sur laquelle on est. Départ : 1001 
         "lieux visités" :[]
