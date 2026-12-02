@@ -59,7 +59,7 @@ def move(gameState : dict ,originalTile) -> list:
         res = int(Id)
     return res, deplacement_reussi
 
-def narrateur(gameState):
+def narrateur(gameState, description):
     map_de_biomes = [
             [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12],
             [12, 2, 2, 2, 9, 9, 11, 11, 9, 9, 3, 3, 3, 12],
@@ -107,6 +107,9 @@ def narrateur(gameState):
         print(f"Vous êtes toujours dans {nouveau_biome}")
     else:
         print(f"Vous quittez {ancien_biome} et arrivez dans {nouveau_biome}")
+
+    #affichage de la narration spécifique
+    affichage_texte.afficher(description)
 
 def nom_page_courante(gameState):
     map = gameState["map"]

@@ -6,7 +6,8 @@ def menu() -> dict:
         "map" : [],
         "position" : (2,11), # postion[0] = Y, postion[1] = X /// 1002 = [1,2]
         "ancienne position":(2,11),
-        "ID_map" : 1001 #l'id de la tuile sur laquelle on est. Départ : 1001 
+        "ID_map" : 1001, #l'id de la tuile sur laquelle on est. Départ : 1001 
+        "lieux visités" :[]
     }
     iteration_page = 1
     for y in range(14):
@@ -22,5 +23,9 @@ def menu() -> dict:
                 else: 
                     gameState["map"][y].append("1" + str(iteration_page))
                 iteration_page += 1
+    for y in range(14):
+        gameState["lieux visités"].append([])
+        for x in range(14):
+            gameState["lieux visités"][y].append("inconnu") #Initialisation des lieux non visités
             
     return gameState
