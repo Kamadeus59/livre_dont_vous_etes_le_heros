@@ -1,7 +1,7 @@
 
 import re
 
-def creer_encadre(texte, largeur):
+def creer_encadre(texte : str, largeur : int):
     '''
     Crée un encadré ASCII autour du texte donné avec la largeur spécifiée.
     '''
@@ -17,99 +17,101 @@ def creer_encadre(texte, largeur):
 
     return [haut, milieu, bas]
 
+def couleur_texte(texte : str, couleur : str):
+    couleurs = {
+    # Couleurs classiques
+    "Rouge"       : f"\033[31m{texte}\033[0m",
+    "Vert"        : f"\033[32m{texte}\033[0m",
+    "Jaune"       : f"\033[33m{texte}\033[0m",
+    "Bleu"        : f"\033[34m{texte}\033[0m",
+    "Magenta"     : f"\033[35m{texte}\033[0m",
+    "Cyan"        : f"\033[36m{texte}\033[0m",
+    "Blanc"       : f"\033[37m{texte}\033[0m",
+    "Noir"        : f"\033[30m{texte}\033[0m",
 
-def afficher_menu(options=None):
-    '''
-    Affiche le menu selon les actions autorisées.
-    '''
-    if options is None:
-        options = []
+    # Couleurs claires
+    "Gris"        : f"\033[90m{texte}\033[0m",
+    "Rouge clair" : f"\033[91m{texte}\033[0m",
+    "Vert clair"  : f"\033[92m{texte}\033[0m",
+    "Jaune clair" : f"\033[93m{texte}\033[0m",
+    "Bleu clair"  : f"\033[94m{texte}\033[0m",
+    "Rose"        : f"\033[95m{texte}\033[0m",
+    "Cyan clair"  : f"\033[96m{texte}\033[0m",
+    "Blanc clair" : f"\033[97m{texte}\033[0m",
 
-    options = options.copy()
-
-    for x in ("1", "2", "3"):
-        if x not in options:
-            options.append(x)
-
-    textes = { #Dictionnaire des actions possibles
-        "1": "\033[36mMAP ( M )\033[0m",
-        "2": "\033[31mSE DEPLACER ( D )\033[0m",
-        "3": " \033[38;5;94mINVENTAIRE ( I )\033[0m",
-        "4": "\033[32mACTION POSSIBLE ( A )\033[0m",
-        "5": "\033[34mOBSERVER SES ALENTOURS ( O )\033[0m"
+    # Styles de texte
+    "Gras"        : f"\033[1m{texte}\033[0m",
+    "Souligné"    : f"\033[4m{texte}\033[0m",
+    "Italique"    : f"\033[3m{texte}\033[0m",
+    "Barré"       : f"\033[9m{texte}\033[0m",
     }
+    if couleur not in couleurs:
+        return couleurs["Blanc"]
+    return couleurs[couleur]
 
-    largeurs = { #Dictionnaire des largeurs de bases
-        "1": 20,
-        "2": 54,
-        "3": 26,
-        "4": 54,
-        "5": 40
-    }
-
-    largeur_max = 108 # largeur max possible
-
-    # On récupère uniquement les actions supplémentaires.
-    liste_actions = []
-    for action_demande in options:
-        if action_demande in textes and action_demande not in ("1", "2", "3"):
-            liste_actions.append(action_demande)
-
-    # Répartition des actions sur plusieurs lignes.
-    groupes = [] #Groupe de lignes, permet de revenir à la ligne si trop de cases dans une ligne
-    ligne = []
-    largeur_ligne = 0
-
-    # On ajoute chaque actions 
-    for action in liste_actions:
-        largeur = largeurs[action]
-        if ligne != []:
-            largeur_ajout = largeur + 4 #Espace entre deux cases
-        else:
-            largeur_ajout = largeur
-        if largeur_ligne + largeur_ajout > largeur_max:
-            groupes.append(ligne)
-            ligne = []
-            largeur_ligne = 0
-            largeur_ajout = largeur
-        ligne.append(action)
-        largeur_ligne += largeur_ajout
-
-    if ligne != []:
-        groupes.append(ligne)
-
-    # Affichage des actions supplémentaires.
-    for ligne in groupes:
-        largeur_ligne = 0
-        for x in ligne:
-            largeur_ligne += largeurs[x]
-        largeur_ligne += (len(ligne) - 1) * 4
-        
-        # On agrandit le dernier encadré pour remplir la ligne.
-        derniere_largeur = largeur_max - largeur_ligne
-        encadres = []
-        for cases in ligne:
-            largeur = largeurs[x]
-            if cases == ligne[-1]:
-                largeur += derniere_largeur
-            encadres.append(creer_encadre(textes[cases], largeur))
-
-        for i in range(3):
-            ligne = []
-            for box in encadres:
-                ligne.append(box[i])
-            print("    ".join(ligne))
-
-    # Affichage des trois encadrés principaux EN DERNIER.
+def afficher_interface_de_base():
+    textes_de_base = { #Dictionnaire des actions possibles
+                "1": couleur_texte("MAP (M)", "Cyan"),
+                "2": "\033[31mSE DEPLACER ( D )\033[0m",
+                "3": " \033[38;5;94mINVENTAIRE ( I )\033[0m"
+        }
+    
+    largeurs = [
+        26,
+        42,
+        32
+    ]
     principaux = []
 
     for x in ("1", "2", "3"):
-        principaux.append(creer_encadre(textes[x], largeurs[x]))
+        principaux.append(creer_encadre(textes_de_base[x], largeurs[int(x)-1]))
 
     for i in range(3):
         ligne = []
-
         for box in principaux:
             ligne.append(box[i])
-
         print("    ".join(ligne))
+
+
+def afficher_menu(options = None):
+    '''
+    Affiche le menu selon les actions autorisées.
+    '''
+    if options == None:
+        return afficher_interface_de_base()
+    options = options.copy()
+
+    largeur_max = 108 # largeur max possible
+    # Répartition des actions sur plusieurs lignes.
+    
+    ligne = []
+    groupe_de_ligne = []
+    for dictionnaire in options:
+        if largeur_max - dictionnaire["largeur"] < 0:
+            groupe_de_ligne.append(ligne)
+            ligne = []
+            largeur_max = 108
+        ligne.append(couleur_texte(dictionnaire["texte"], dictionnaire["couleur"]))
+        largeur_max -= dictionnaire["largeur"]
+    groupe_de_ligne.append(ligne)
+    ligne = []
+
+    largeur_max = 108
+    for lignes in groupe_de_ligne:
+        taille = largeur_max//len(lignes) - 2*(len(lignes)-1)
+        ligne_afficher = []
+        for box in lignes:
+            ligne_afficher.append(creer_encadre(box, taille))
+        affichage = []
+        for i in range(3):
+            ligne2 = []
+            for box in ligne_afficher:
+                ligne2.append(box[i])
+            print("    ".join(ligne2))
+
+    afficher_interface_de_base()
+
+    
+    
+    # Affichage des trois encadrés principaux EN DERNIER.
+    

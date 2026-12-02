@@ -5,7 +5,7 @@ def page1122(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
+    interface.interface([{"texte" : "Pas bonjour parce que je t'aime pas", "couleur" : "Bleu", "largeur" : 35}, {"texte" : "Test", "couleur" : "Rouge", "largeur" : 47}]) #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
     description = ["vous êtes au nord du village. Autour de vous :","des passants, une boulangerie"] #Description du lieu
