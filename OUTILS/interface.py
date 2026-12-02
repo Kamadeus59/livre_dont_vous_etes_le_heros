@@ -1,7 +1,7 @@
 from ASCII import ascii_interface
 from OUTILS import map
 from OUTILS import inventaire
-def interface(options):
+def interface(options = None):
     '''
     Affiche l'interface du jeu.
     '''
