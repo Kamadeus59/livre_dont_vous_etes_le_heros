@@ -8,7 +8,7 @@ def page1110(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["vous avez avancé"] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
 

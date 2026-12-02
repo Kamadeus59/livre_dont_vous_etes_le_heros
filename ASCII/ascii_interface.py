@@ -36,7 +36,7 @@ def afficher_menu(options=None):
         "2": "\033[31mSE DEPLACER ( D )\033[0m",
         "3": " \033[38;5;94mINVENTAIRE ( I )\033[0m",
         "4": "\033[32mACTION POSSIBLE ( A )\033[0m",
-        "5": "\033[34mOBSERVER SES ALENTOURS ( B )\033[0m",
+        "5": "\033[34mOBSERVER SES ALENTOURS ( O )\033[0m"
     }
 
     largeurs = { #Dictionnaire des largeurs de bases

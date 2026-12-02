@@ -8,7 +8,7 @@ def page1025(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["Vous êtes au nord du village.","Autour de vous:","des petites maison, un grand hotel de ville envahi par le lierre, et une jeune femme."] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
 
@@ -27,6 +27,8 @@ def page1025(gameState: dict) -> int:
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
             interface.interface()
+        elif action=="f":
+            personnages_non_joueurs.dialoguer_avec_PNJ("Celeste",gameState)
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

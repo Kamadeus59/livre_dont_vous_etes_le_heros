@@ -17,6 +17,29 @@ PNJ_dialogues : dict = {
         ,
         "3":["attends que je réfléchisse", ["j'attends","2"]]
         
+    },
+    "Celeste":{
+        "introduction":["T'as l'air perdu toi",
+                        ["Bah non","1"],
+                        ["Euh oui un peu","2"],
+                        ["...",""]
+        ],
+        "1":["bon bah niquel alors",
+             ["","quit"]],
+        "2":["dis moi tout tu veux aller où ?",
+             ["Je veux sauver le monde","3"],
+             ["Je veux aller aux toilettes","4"],
+             ["Je veux aller dans ton lit","5"]],
+        "3":["ah ouaip carrément ?",
+             ["ouaip !","6"]],
+        "4":["dans la taverne juste là, au fond à gauche",
+             ["merciii !","quit"]],
+        "5":["..........","quit"],
+        "6":["alors je t'explique : ya un grand grand méchant. Il vit dans le volcan au au milieu du continent. Il faut que tu te rende au village au nord du volcan pour commencer.",
+             ["Ah bah merci !","quit"]]
+
+
+        
     }
 }
 """

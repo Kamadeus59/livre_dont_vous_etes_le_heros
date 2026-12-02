@@ -18,6 +18,22 @@ def afficher_map_legend(gameState: dict):
     ascii_map.legende_map()
 
 def move(gameState : dict ,originalTile) -> list:
+    map_de_biomes = [
+        [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12],
+        [12, 2, 2, 2, 9, 9, 11, 11, 9, 9, 3, 3, 3, 12],
+        [12, 2, 2, 2, 9, 9, 11, 11, 9, 9, 3, 3, 3, 12],
+        [12, 6, 6, 2, 9, 9, 9, 9, 9, 3, 3, 3, 3, 12],
+        [12, 6, 6, 2, 2, 9, 9, 9, 6, 6, 3, 3, 3, 12],
+        [12, 6, 2, 2, 2, 10, 10, 10, 6, 6, 6, 3, 3, 12],
+        [12, 2, 2, 2, 10, 5, 5, 5, 10, 6, 6, 3, 3, 12],
+        [12, 2, 7, 7, 10, 5, 5, 5, 10, 4, 4, 4, 4, 12],
+        [12, 7, 7, 3, 3, 10, 10, 10, 4, 4, 4, 4, 4, 12],
+        [12, 3, 3, 3, 3, 3, 7, 7, 4, 4, 4, 4, 1, 12],
+        [12, 6, 6, 3, 3, 5, 5, 5, 4, 4, 4, 1, 1, 12],
+        [12, 6, 6, 6, 3, 3, 7, 4, 4, 4, 1, 1, 1, 12],
+        [12, 6, 6, 6, 3, 7, 7, 4, 4, 4, 4, 1, 1, 12],
+        [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+    ]
     gameState["ancienne position"] = gameState["position"]
     '''
     Permet de déplacer le joueur sur la map.
@@ -45,13 +61,22 @@ def move(gameState : dict ,originalTile) -> list:
     res : int = -2
     position : tuple= gameState["position"]
     map : list= gameState["map"]
+
+    if map_de_biomes[gameState["position"][1]][gameState["position"][0]] != 10:
+        pass
+
+
     newPosition : tuple= (position[0]+Xdeplacement, position[1]+Ydeplacement)
     Id : int = map[newPosition[1]][newPosition[0]]
     
-    if Id == -1:
+    if Id == -1:#hors du terrain
         deplacement_reussi = False
         res = int(originalTile)
         print("Vous ne pouvez pas aller par là !")
+    elif map_de_biomes[newPosition[1]][newPosition[0]]== 10:#on essaie de passer par un mur
+        deplacement_reussi = False
+        res = int(originalTile)
+        print("Vous vous heurtez à de hautes montagnes, vous ne pouvez pas aller par là !")
     else:
         deplacement_reussi = True
         gameState["ID_map"] = Id
@@ -85,7 +110,7 @@ def narrateur(gameState, description):
         4 : "un désert",
         1 : "un lac de lave mais tu meurt pas parce quon la pas codé",
         5 : "un pont ou un cratère",
-        7 : "une rivière"
+        7 : "une rivière",
 
     }
     noms_de_biomes_entrant = {
@@ -109,7 +134,11 @@ def narrateur(gameState, description):
         print(f"Vous quittez {ancien_biome} et arrivez dans {nouveau_biome}")
 
     #affichage de la narration spécifique
-    affichage_texte.afficher(description)
+    X = gameState["position"][0]
+    Y = gameState["position"][1]
+    if gameState["lieux visités"][Y][X]=="inconnu": # si le lieux est inconnu, afficher la description. (Juste la première fois)
+        affichage_texte.afficher(description)
+        gameState["lieux visités"][Y][X]="connu"
 
 def nom_page_courante(gameState):
     map = gameState["map"]

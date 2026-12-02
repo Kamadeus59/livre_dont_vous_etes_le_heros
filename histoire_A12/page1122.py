@@ -8,9 +8,17 @@ def page1122(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["vous êtes au nord du village. Autour de vous :","des passants, une boulangerie"] #Description du lieu
+    
+    
+    X = gameState["position"][0]
+    Y = gameState["position"][1]
+    if gameState["lieux visités"][Y][X]=="inconnu": # si le lieux est inconnu, afficher la description. (Juste la première fois)
+        affichage_texte.afficher(description)
+        gameState["lieux visités"][Y][X]="connu"
+    else:
+        narrateur(gameState,description)
 
-    narrateur(gameState, description) #Afficher la narration
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -27,6 +35,11 @@ def page1122(gameState: dict) -> int:
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
             interface.interface()
+        elif action=="tp": #A SUPPRIMER88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888
+            X = int(input("x"))
+            Y = int(input("y"))
+            gameState["position"] = (X,Y)
+            res = gameState["map"][Y][X]
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     
