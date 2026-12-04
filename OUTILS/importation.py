@@ -3,6 +3,7 @@ from ASCII import ascii_attention
 from ASCII import ascii_gameover
 from ASCII import ascii_interface
 from ASCII import ascii_map
+from ASCII import ascii_titre
 
 # OUTILS
 from OUTILS import combat
