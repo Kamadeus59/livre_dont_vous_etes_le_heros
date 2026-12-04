@@ -22,6 +22,8 @@ def page1(gameState: dict) -> int:
          "Dans ce cas là vous êtes au bon endroit"
          ""
         ]
+    ascii_titre.titre()
+
     affichage_texte.affichage_texte(texte)
     nom: str = input("Quel est votre nom ? ")
     gameState["nom"] = nom

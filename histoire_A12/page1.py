@@ -11,8 +11,6 @@ def page1(gameState: dict) -> int:
     os.system("cls")
     nom: str = input("Quel est votre nom ? ")
     gameState["nom"] = nom
-    ascii_titre.titre()
-    time.sleep(5)
     res = 1122
 
     return res

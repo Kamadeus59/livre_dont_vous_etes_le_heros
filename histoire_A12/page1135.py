@@ -21,7 +21,10 @@ def page1135(gameState: dict) -> int:
             interface.ouvrir_map(gameState)
         elif action == "D" or action == "d":#Se déplacer sur la carte
             res, deplacement_reussi = move(gameState,gameState["ID_map"])
-            if deplacement_reussi:
+            if res==1136:
+                affichage_texte.afficher(["Vous ne pouvez pas sortir de la ville par là ! Passez par la porte nord, ou la porte est."])
+                gameState["position"] = gameState["ancienne position"]
+            elif deplacement_reussi:
                 interface_fonctionne = False
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
