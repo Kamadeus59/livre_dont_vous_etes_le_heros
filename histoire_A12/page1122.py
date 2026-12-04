@@ -5,10 +5,13 @@ def page1122(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface([{"texte" : "Pas bonjour parce que je t'aime pas", "couleur" : "Bleu", "largeur" : 35}, {"texte" : "Test", "couleur" : "Rouge", "largeur" : 47}]) #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = ["vous êtes au nord du village. Autour de vous :","des passants, une boulangerie"] #Description du lieu
+    description = [
+        "vous êtes au nord du village. Autour de vous :",
+        "des passants, une boulangerie"
+   ] #Description du lieu
+    
     
     
     X = gameState["position"][0]
@@ -18,6 +21,7 @@ def page1122(gameState: dict) -> int:
         gameState["lieux visités"][Y][X]="connu"
     else:
         narrateur(gameState,description)
+    interface.interface([{"texte" : "Boulangerie (B)", "couleur" : "Bleu", "largeur" : 35}, {"texte" : "Test", "couleur" : "Rouge", "largeur" : 47}]) #Afficher l'interface par défaut
 
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
@@ -31,7 +35,10 @@ def page1122(gameState: dict) -> int:
             res, deplacement_reussi = move(gameState,gameState["ID_map"])
             if deplacement_reussi:
                 interface_fonctionne = False
-        elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
+        elif action =="b" or action =="B":
+            res = 11221
+            interface_fonctionne = False
+        elif action=="o" or action=="O": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
             interface.interface()

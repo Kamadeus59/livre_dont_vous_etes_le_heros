@@ -8,7 +8,8 @@ def page1001(gameState: dict) -> int:
     interface.interface()
     action : str = ""
 
-    map.narrateur(gameState)
+    description = [] #Description du lieu
+    map.narrateur(gameState, description)
 
     interface_fonctionne = True
     while interface_fonctionne:

@@ -33,7 +33,7 @@ def combat(gameState):
                 if touche == "\r":
                     termine = True
 
-            if time.time() - debut >= 0.01:
+            if time.time() - debut >= 0.05  :
                 a2 = a[:i] + "|" + a[i:]
                 i += 1
                 debut = time.time()

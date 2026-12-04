@@ -1,7 +1,6 @@
 from OUTILS import combat_epee
 from OUTILS import combat_litteraire
 from OUTILS import affichage_texte
-import random
 
 def biblio_monstre(numéro):
     dic_monstre = {
@@ -17,7 +16,7 @@ def combat(gameState, monstre):
             "1 - A l'épée",
             "2 - A la magie"
         ]
-        affichage_texte.affichage_texte(texte)
+        affichage_texte.afficher(texte)
         choix = input("")
         if choix == "1": 
             vie_monstre = vie_monstre - combat_epee.combat(gameState)
@@ -25,14 +24,14 @@ def combat(gameState, monstre):
             texte2 = [
                 "De combien de caractère sera votre incantation ?"
             ]
-            affichage_texte.affichage_texte(texte2)
+            affichage_texte.afficher(texte2)
             longueur = int(input(""))
             if longueur <3 or longueur > 15:
                 print("choisissez une longueur acceptable")
             texte3 = [
                 "Combien de temps disposez vous pour invoquer votre magie ?"
             ]
-            affichage_texte.affichage_texte(texte3)
+            affichage_texte.afficher(texte3)
             temps = int(input(''))
             vie_monstre = vie_monstre - combat_litteraire.combat(longueur, temps)
         else: 
