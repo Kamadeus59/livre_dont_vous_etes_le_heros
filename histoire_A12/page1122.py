@@ -21,7 +21,7 @@ def page1122(gameState: dict) -> int:
         gameState["lieux visités"][Y][X]="connu"
     else:
         narrateur(gameState,description)
-    interface.interface([{"texte" : "Boulangerie (B)", "couleur" : "Bleu", "largeur" : 35}, {"texte" : "Test", "couleur" : "Rouge", "largeur" : 47}]) #Afficher l'interface par défaut
+    interface.interface([{"texte" : "Boulangerie (B)", "couleur" : "Bleu", "largeur" : 35}]) #Afficher l'interface par défaut
 
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.

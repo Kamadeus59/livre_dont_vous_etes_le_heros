@@ -11,7 +11,7 @@ def page11221(gameState: dict) -> int:
     os.system("cls") #permet de faire une s�paration entre l'introduction et le d�but de la partie
     interface.interface()
     affichage_texte.afficher(["Vous êtes entrés dans la boulangerie.","Dans la pièce, vous êtes seul avec la boulangère."])
-    dialoguer_avec_PNJ("Mia",gameState)
+    dialoguer_avec_PNJ("Celeste",gameState)
     action : str = ""
 
 
@@ -29,7 +29,8 @@ def page11221(gameState: dict) -> int:
         elif action == "B" or action == "b":
             res  = nom_page_courante(gameState)[:-1]
             interface_fonctionne = False
-            
+        elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
+            interface.interface()
         else:
             print("Appuyer sur une touche valable")
 
