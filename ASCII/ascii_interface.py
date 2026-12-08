@@ -20,14 +20,16 @@ def creer_encadre(texte : str, largeur : int):
 def couleur_texte(texte : str, couleur : str):
     couleurs = {
     # Couleurs classiques
-    "Rouge"       : f"\033[31m{texte}\033[0m",
-    "Vert"        : f"\033[32m{texte}\033[0m",
-    "Jaune"       : f"\033[33m{texte}\033[0m",
-    "Bleu"        : f"\033[34m{texte}\033[0m",
-    "Magenta"     : f"\033[35m{texte}\033[0m",
-    "Cyan"        : f"\033[36m{texte}\033[0m",
-    "Blanc"       : f"\033[37m{texte}\033[0m",
-    "Noir"        : f"\033[30m{texte}\033[0m",
+    "Rouge"    : f"\033[31m{texte}\033[0m",
+    "Vert"     : f"\033[32m{texte}\033[0m",
+    "Jaune"    : f"\033[33m{texte}\033[0m",
+    "Bleu"     : f"\033[34m{texte}\033[0m",
+    "Magenta"  : f"\033[35m{texte}\033[0m",
+    "Cyan"     : f"\033[36m{texte}\033[0m",
+    "Blanc"    : f"\033[37m{texte}\033[0m",
+    "Orange"   : f"\033[38;5;208m{texte}\033[0m",
+    "Noir"     : f"\033[30m{texte}\033[0m",
+
 
     # Couleurs claires
     "Gris"        : f"\033[90m{texte}\033[0m",
@@ -49,36 +51,12 @@ def couleur_texte(texte : str, couleur : str):
         return couleurs["Blanc"]
     return couleurs[couleur]
 
-def afficher_interface_de_base():
-    textes_de_base = { #Dictionnaire des actions possibles
-                "1": couleur_texte("MAP (M)", "Cyan"),
-                "2": "\033[31mSE DEPLACER ( D )\033[0m",
-                "3": " \033[38;5;94mINVENTAIRE ( I )\033[0m"
-        }
-    
-    largeurs = [
-        26,
-        42,
-        32
-    ]
-    principaux = []
-
-    for x in ("1", "2", "3"):
-        principaux.append(creer_encadre(textes_de_base[x], largeurs[int(x)-1]))
-
-    for i in range(3):
-        ligne = []
-        for box in principaux:
-            ligne.append(box[i])
-        print("    ".join(ligne))
-
-
 def afficher_menu(options = None):
     '''
     Affiche le menu selon les actions autorisées.
     '''
     if options == None:
-        return afficher_interface_de_base()
+        return 
     options = options.copy()
 
     largeur_max = 108 # largeur max possible
@@ -86,8 +64,10 @@ def afficher_menu(options = None):
     
     ligne = []
     groupe_de_ligne = []
+    largeur_ligne = 0
     for dictionnaire in options:
-        if largeur_max - dictionnaire["largeur"] < 0:
+        largeur = dictionnaire["largeur"]
+        if largeur_ligne + largeur > largeur_max:
             groupe_de_ligne.append(ligne)
             ligne = []
             largeur_max = 108
@@ -96,9 +76,8 @@ def afficher_menu(options = None):
     groupe_de_ligne.append(ligne)
     ligne = []
 
-    largeur_max = 108
     for lignes in groupe_de_ligne:
-        taille = largeur_max//len(lignes) - 2*(len(lignes)-1)
+        taille = (110 - 4 * (len(lignes) - 1)) // len(lignes)
         ligne_afficher = []
         for box in lignes:
             ligne_afficher.append(creer_encadre(box, taille))
@@ -108,9 +87,6 @@ def afficher_menu(options = None):
             for box in ligne_afficher:
                 ligne2.append(box[i])
             print("    ".join(ligne2))
-
-    afficher_interface_de_base()
-
     
     
     # Affichage des trois encadrés principaux EN DERNIER.

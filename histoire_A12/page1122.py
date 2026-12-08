@@ -6,22 +6,39 @@ def page1122(gameState: dict) -> int:
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
     
-    action : str = "" #Initialiser le choix de l'utilisateur
-    description = [
-        "vous êtes au nord du village. Autour de vous :",
-        "des passants, une boulangerie"
-   ] #Description du lieu
-    
-    
-    
+    action : str = "" #Initialiser le choix de l'utilisateur    
     X = gameState["position"][0]
     Y = gameState["position"][1]
     if gameState["lieux visités"][Y][X]=="inconnu": # si le lieux est inconnu, afficher la description. (Juste la première fois)
+        description = [
+                    "",
+                    "\033[3mQu'est-ce que ? ...\033[0m",
+                    "",
+                    "Vous regardez autour de vous.",
+                    "Un marché pullule, des passants viennent de tous les côtés, une joie de vivre se fait resentir.",
+                    "Mais vous n'êtes pas dans le même état d'esprit, vous ne comprenez pas ce qu'il vient d'arriver.",
+                    "Vous ne comprenez pas où vous êtes; plus le temps passe, plus vous perdez de souvenir.",
+                    "Vous flanchez, posez un genou à terre, et un relan s'empare de vous.",
+                    "Les passants ne vous remarquent même pas, vous n'êtes qu'un simple point de couleur dans leur champ de vision.",
+                    "Vous arrivez peu à peu à reprendre vos esprits",
+                    "",
+                    "\033[3mOù suis-je ?\033[0m",
+                    "",
+                    "Cet endroit ne ressemble en rien à ce que vous connaissiez",
+                    "Tout cela vous parait tellement iréel.",
+                    "Vous parvenez à utiliser les restes de force qu'il vous reste pour analyser votre environnement.",
+                    "Il fait nuit. La lune est déjà haute dans le ciel, certains marchand commencent à faire baggages.",
+                    "Un panneau attire votre attention, une auberge, juste devant vous.",
+                    "Mais devez vous y aller maintenant, ou vous renseignez sur cette endroit avant ?",
+                ]#Description du lieu
         affichage_texte.afficher(description)
         gameState["lieux visités"][Y][X]="connu"
     else:
+        description = [
+            ""
+        ]
         narrateur(gameState,description)
-    interface.interface([{"texte" : "Boulangerie (B)", "couleur" : "Bleu", "largeur" : 35}]) #Afficher l'interface par défaut
+    interface.interface([interface.dic_interface("Taverne (T)", "Orange", 35), interface.dic_interface("Parler aux passants (P)", "Vert", 55), *interface.interface_de_base()]) #Afficher l'interface par défaut
 
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
@@ -42,6 +59,12 @@ def page1122(gameState: dict) -> int:
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
             interface.interface()
+        elif action == "T" or action == "t":
+            res = 11221
+            interface_fonctionne = False
+        elif action == "P" or action == "p":
+            res = 11222
+            interface_fonctionne = False
         elif action=="tp": #A SUPPRIMER88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888
             X = int(input("x"))
             Y = int(input("y"))
