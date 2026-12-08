@@ -145,3 +145,12 @@ def nom_page_courante(gameState):
     positionX = gameState["position"][1]
     positionY = gameState["position"][0]
     return (map[positionX][positionY])
+
+def premiere_visite(gameState):
+    res = False
+    X = gameState["position"][0]
+    Y = gameState["position"][1]
+    if gameState["lieux visités"][Y][X] == "inconnu":
+        gameState["lieux visités"][Y][X] == "connu"
+        res = True
+    return res
