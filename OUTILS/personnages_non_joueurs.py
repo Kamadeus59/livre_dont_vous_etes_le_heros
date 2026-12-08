@@ -52,12 +52,32 @@ PNJ_dialogues : dict = {
                 ["Pourquoi tant mieux ?","3"]],
         "3":["Tu as l'air vraiment pas très fort",
                 ["...","4"]],
-        "4":["Tu te ferais avoir par le premier monstre",
+        "4":["Tu ferais pas un mètre tu serais déjà mort",
                 ["Ah oui ?","5"]],
-        "5":["Va au moins apprendre la magie avec le mage de la ville ?",["...","6"]],
-        "6":["alors je t'explique : ya un grand grand méchant. Il vit dans le volcan au au milieu du continent. Il faut que tu te rende au village au nord du volcan pour commencer.",
-                ["Ah bah merci !","quit"]]
-    }
+        "5":["Va au moins apprendre la magie avec le mage Harry ?",
+             ["...","6"]],
+        "6":["Il est dans le manoir au sud-ouest de la ville.", ["...","quit"]]
+    },
+    "Garde":{
+            "nom":"Garde",
+            "introduction":["Tu sors de la ville ?",
+                            ["Oui","1"],
+                            ["Non","2"]],
+            "1":["Tu sors comme ça ?",
+                    ["Oui pourquoi ?","3"]],
+            "2":["Ah bah tant mieux",
+                    ["Non en fait je sors","1"],
+                    ["Ouaip","quit"],
+                    ["Pourquoi tant mieux ?","3"]],
+            "3":["Tu as l'air vraiment pas très fort",
+                    ["...","4"]],
+            "4":["Tu ferais pas un mètre tu serais déjà mort",
+                    ["Ah oui ?","5"]],
+            "5":["Va au moins apprendre la magie avec le mage Harry ?",
+                 ["...","6"]],
+            "6":["Il est dans le manoir au sud-ouest de la ville.", ["...","quit"]]
+        },
+
 }
 """
 PNJ_dialogues contient les PNJ
