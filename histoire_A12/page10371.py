@@ -5,7 +5,7 @@ from OUTILS.personnages_non_joueurs import dialoguer_avec_PNJ
 
 import os
 
-def page11221(gameState: dict) -> int:
+def page10371(gameState: dict) -> int:
     res = -2
 
     os.system("cls") #permet de faire une s�paration entre l'introduction et le d�but de la partie

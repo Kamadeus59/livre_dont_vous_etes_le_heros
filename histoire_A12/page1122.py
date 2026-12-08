@@ -52,9 +52,6 @@ def page1122(gameState: dict) -> int:
             res, deplacement_reussi = move(gameState,gameState["ID_map"])
             if deplacement_reussi:
                 interface_fonctionne = False
-        elif action =="b" or action =="B":
-            res = 11221
-            interface_fonctionne = False
         elif action=="o" or action=="O": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface

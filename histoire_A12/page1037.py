@@ -5,7 +5,7 @@ def page1037(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
+    interface.interface([{"texte" : "Boulangerie (B)", "couleur" : "Bleu", "largeur" : 35}]) #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
     description = [] #Description du lieu
@@ -27,6 +27,10 @@ def page1037(gameState: dict) -> int:
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
             interface.interface()
+        elif action =="b" or action =="B":
+            res = 10371
+            interface_fonctionne = False
+
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     
