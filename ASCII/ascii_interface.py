@@ -5,6 +5,7 @@ def creer_encadre(texte : str, largeur : int):
     '''
     Crée un encadré ASCII autour du texte donné avec la largeur spécifiée.
     '''
+    # Généré par IA 
     texte_visible = re.sub(r'\033\[[0-9;]*m', '', texte)
     espaces = largeur - 2 - len(texte_visible)
 

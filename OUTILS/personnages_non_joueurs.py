@@ -50,13 +50,22 @@ PNJ_dialogues : dict = {
                 ["Non en fait je sors","1"],
                 ["Ouaip","quit"],
                 ["Pourquoi tant mieux ?","3"]],
-        "3":["Tu as l'air vraiment pas très fort",
+        "3":["Tu m'as pas vraiment l'air costaud toi",
                 ["...","4"]],
-        "4":["Tu te ferais avoir par le premier monstre",
+        "4":["Mieux vaut éviter de donner à manger aux monstres gratuitement",
                 ["Ah oui ?","5"]],
-        "5":["Va au moins apprendre la magie avec le mage de la ville ?",["...","6"]],
-        "6":["alors je t'explique : ya un grand grand méchant. Il vit dans le volcan au au milieu du continent. Il faut que tu te rende au village au nord du volcan pour commencer.",
-                ["Ah bah merci !","quit"]]
+        "5":["Va au moins apprendre la magie avec le mage Harry, il est dans la chapelle en plein milieu de la ville",["...","6"]],
+    },
+    "Tavernier":{
+        "nom": "Tavernier",
+        "introduction":["T'mas l'air perdu toi", 
+                        ["J'ai besoin d'aide, s'il vous plait", "1"],
+                        ["Pas du tout. Donnez moi une chambre", "2"],   
+                        ["Oui c'est le cas, vous pouvez m'expliquer où on est ?", "3"]
+                        ],
+        "1":["Ohla mon p'tit gars, T'mas l'air mal en point, Tiens la clé de la chambre 103",
+            ["","quit"]
+        ]
     }
 }
 """
