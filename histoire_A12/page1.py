@@ -8,7 +8,7 @@ def page1(gameState: dict) -> int:
     """
     Affiche la présentation du jeu.
     """
-    #os.system("cls")
+    os.system("cls")
     nom: str = input("Quel est votre nom ? ")
     gameState["nom"] = nom
     res = 1122

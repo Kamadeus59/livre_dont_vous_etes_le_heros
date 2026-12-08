@@ -10,8 +10,8 @@ def page10371(gameState: dict) -> int:
 
     os.system("cls") #permet de faire une s�paration entre l'introduction et le d�but de la partie
     interface.interface()
-    affichage_texte.afficher(["Vous êtes entrés dans la boulangerie.","Dans la pièce, vous êtes seul avec la boulangère."])
-    dialoguer_avec_PNJ("Celeste",gameState)
+    affichage_texte.afficher(["Vous êtes entrés dans la taverne."])
+    dialoguer_avec_PNJ("Tavernier",gameState)
     action : str = ""
 
 
