@@ -8,9 +8,12 @@ def page1123(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["Vous arrivez à la porte est de la ville. Un garde est devant l'entrée."] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
+
+    if map.premiere_visite(gameState):
+        personnages_non_joueurs.dialoguer_avec_PNJ("Garde avant magie", gameState)
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:

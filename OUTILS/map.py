@@ -138,7 +138,7 @@ def narrateur(gameState, description):
     Y = gameState["position"][1]
     if gameState["lieux visités"][Y][X]=="inconnu": # si le lieux est inconnu, afficher la description. (Juste la première fois)
         affichage_texte.afficher(description)
-        gameState["lieux visités"][Y][X]="connu"
+        gameState["lieux visités"][Y][X]="premiere description faite"
 
 def nom_page_courante(gameState):
     map = gameState["map"]
@@ -150,7 +150,9 @@ def premiere_visite(gameState):
     res = False
     X = gameState["position"][0]
     Y = gameState["position"][1]
-    if gameState["lieux visités"][Y][X] == "inconnu":
-        gameState["lieux visités"][Y][X] == "connu"
+    print(gameState["lieux visités"][Y][X])
+    if gameState["lieux visités"][Y][X] == "inconnu" or gameState["lieux visités"][Y][X] == "premiere description faite":
+        gameState["lieux visités"][Y][X] = "connu"
         res = True
+    print(gameState["lieux visités"][Y][X])
     return res

@@ -13,6 +13,7 @@ def page1110(gameState: dict) -> int:
     narrateur(gameState, description) #Afficher la narration
 
     if map.premiere_visite(gameState):
+        print("ok")
         personnages_non_joueurs.dialoguer_avec_PNJ("Garde avant magie", gameState)
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
