@@ -6,7 +6,7 @@ def menu() -> dict:
         "map" : [],
         "position" : (2,11), # postion[0] = X, postion[1] = Y /// 1002 = [1,2]
         "ancienne position":(2,11),
-        "ID_map" : 1001, #l'id de la tuile sur laquelle on est. Départ : 1001 
+        "ID_map" : 1122, #l'id de la tuile sur laquelle on est. Départ : 1001 
         "lieux visités" :[]
     }
     iteration_page = 1

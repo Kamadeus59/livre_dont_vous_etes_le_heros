@@ -55,13 +55,16 @@ def page1122(gameState: dict) -> int:
         elif action=="o" or action=="O": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface([interface.dic_interface("Taverne (T)", "Orange", 35), interface.dic_interface("Parler aux passants (P)", "Vert", 55), *interface.interface_de_base()])
         elif action == "T" or action == "t":
             res = 11221
             interface_fonctionne = False
         elif action == "P" or action == "p":
-            res = 11222
-            interface_fonctionne = False
+            action = [
+                "Vous vous rapprochez du premier passant que vous voyez, vous commencez à lui parler."
+            ]
+            affichage_texte.afficher(action)
+            personnages_non_joueurs.dialoguer_avec_PNJ("John",gameState)
         elif action=="tp": #A SUPPRIMER88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888
             X = int(input("x"))
             Y = int(input("y"))
