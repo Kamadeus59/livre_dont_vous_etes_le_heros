@@ -5,10 +5,11 @@ def page1133(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
+    interface_options = [interface.dic_interface("Entrer dans le Manoir (E)", "Blanc", 35),*interface.interface_de_base()]
+    interface.interface(interface_options) #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["Vous arrivez devant un grand manoir mystérieux."] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
 
@@ -26,7 +27,10 @@ def page1133(gameState: dict) -> int:
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface(interface_options)
+        elif action=="e" or action=="E":
+            res = 11331
+            interface_fonctionne = False
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     
