@@ -60,11 +60,30 @@ PNJ_dialogues : dict = {
         "nom": "Tavernier",
         "introduction":["T'mas l'air perdu toi", 
                         ["J'ai besoin d'aide, s'il vous plait", "1"],
-                        ["Pas du tout. Donnez moi une chambre", "2"],   
+                        ["Pas du tout. Donnez moi une chambre", "7"],   
                         ["Oui c'est le cas, vous pouvez m'expliquer où on est ?", "3"]
                         ],
-        "1":["Ohla mon p'tit gars, T'mas l'air mal en point, Tiens la clé de la chambre 103",
-            ["","quit"]
+        "1":["Calme ptit gars, il s'passe quoi.", 
+            ["Je ne sais pas, j'aimerai bien savoir je vous avoue","4"],
+            ["J'ai l'impression de m'être téléporté ici, tout est flou je vous avoue", "6"]
+            
+        ],
+        "3":["Bienv'nue dans mon échope ptit gars! 'La dernière goutte', Number one de Riolda je t'l'assure, plus belle ville d'Freldia",
+            ["Ah mais oui, évidemment ! Je n'ai entendu que du bien de votre échope. Vous auriez une chambre de disponible ? Pour passer la nuit.", "5"],
+            ["Une échope banale avec un tavernier tout aussi banale en somme", "7"]
+        ],
+        "4":["Pas sur de p'voir t'aider pour ça p'tit gars.",
+            ["On est où là ?", "3"],
+            ["Vous auriez une chambre pour moi ?", "5"]
+        ],
+        "5":["Tiens je te donne les clés de la 3, je te l'offre, t'as bien l'air d'avoir b'soin de ça.",
+            ["Oh ! merci beaucoup", "quit"]
+        ],
+        "6":["Ouhlaaa, peu pour moi ces histoires glauque. Bon vu que t'as l'air pas très bien je veux bien te loger.",
+            ["C'est vrai ?", "5"]
+        ],
+        "7":["Si t'as rien pour payer, je te laisse partir de là ptit gars" ,
+            ["...","quit"]
         ]
     }
 }
@@ -90,6 +109,9 @@ def dialoguer_avec_PNJ(nom:str,gameState):
         un_seul_choix = len(PNJ[Stade_de_la_conversation])==2
         if un_seul_choix:                       #cas où on peut juste aller à la suite
             print("Entrée pour continuer")
+            print()
+            print("Q/q pour quitter")
+            print()
         else:                                   #cas où on peut choisir
             for choix in range(1,len(PNJ[Stade_de_la_conversation])):
                 choix_possibles.append(str(choix))
@@ -97,12 +119,13 @@ def dialoguer_avec_PNJ(nom:str,gameState):
             #print tous les choix possibles de discussion
             for texteId in choix_possibles:
                 print("    ", texteId,":",PNJ[Stade_de_la_conversation][int(texteId)][0])
-        print()
-        print("     q pour quitter")
+            print()
+            print("     Q/q pour quitter")
+            print()
 
 
         #récupérer le choix de l'utilisateur
-        Choix_de_l_utilisateur = input(">")
+        Choix_de_l_utilisateur = input(">>>")
 
         if un_seul_choix and Choix_de_l_utilisateur=="":
             Choix_de_l_utilisateur = "1"
