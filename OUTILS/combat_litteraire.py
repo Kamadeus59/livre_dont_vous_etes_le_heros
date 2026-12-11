@@ -97,8 +97,8 @@ def combat(longueur: int, timing: int):
     print(f"Ecrivez {texte} rapidement !")
 
     while time.time() - debut < timing and not termine:
-        if msvcrt.kbhit():
-            touche = msvcrt.getwch()
+        if msvcrt.kbhit(): #Regarde si une touche est préssée ( kbhit = keyboard hit = touche de clavier préssée )
+            touche = msvcrt.getwch() #Regarde quelle touche est préssée ( getwch = get wich = laquelle )
 
             if touche == "\r":
                 termine = True

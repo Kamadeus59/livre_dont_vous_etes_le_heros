@@ -5,6 +5,9 @@ def interface(options = None):
     '''
     Affiche l'interface du jeu.
     '''
+    if options == None:
+        options = [*interface_de_base()]
+        print(options)
     ascii_interface.afficher_menu(options)
     #afficher le menu
     validAnswer = False

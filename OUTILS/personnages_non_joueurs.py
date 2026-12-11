@@ -50,7 +50,7 @@ PNJ_dialogues : dict = {
                 ["Non en fait je sors","1"],
                 ["Ouaip","quit"],
                 ["Pourquoi tant mieux ?","3"]],
-        "3":["Tu as l'air vraiment pas très fort",
+        "3":["Tu m'as pas vraiment l'air costaud toi",
                 ["...","4"]],
         "4":["Tu ferais pas un mètre tu serais déjà mort",
                 ["Ah oui ?","5"]],
@@ -60,22 +60,18 @@ PNJ_dialogues : dict = {
     },
     "Garde":{
             "nom":"Garde",
-            "introduction":["Tu sors de la ville ?",
+            "introduction":["Tu quittes la ville ?",
                             ["Oui","1"],
-                            ["Non","2"]],
-            "1":["Tu sors comme ça ?",
-                    ["Oui pourquoi ?","3"]],
-            "2":["Ah bah tant mieux",
-                    ["Non en fait je sors","1"],
-                    ["Ouaip","quit"],
-                    ["Pourquoi tant mieux ?","3"]],
-            "3":["Tu as l'air vraiment pas très fort",
-                    ["...","4"]],
-            "4":["Tu ferais pas un mètre tu serais déjà mort",
-                    ["Ah oui ?","5"]],
-            "5":["Va au moins apprendre la magie avec le mage Harry ?",
-                 ["...","6"]],
-            "6":["Il est dans le manoir au sud-ouest de la ville.", ["...","quit"]]
+                            ["Non","quit"]],
+            "1":["Tu pars vers où ?",
+                    ["Vers l'aventure !","2"],
+                    ["Je sais pas trop","3"]],
+            "2":["Hehe bonne chance alors !",
+                    ["","quit"]],
+            "3":["Essaie d'aller à la ville du nord est",
+                    ["Ah oui ?","4"]],
+            "4":["ouaip",
+                    ["","quit"]]
         },
     "Caillou":{
                 "nom":"Caillou",
@@ -95,6 +91,51 @@ PNJ_dialogues : dict = {
                 "6":["Il est dans le manoir au sud-ouest de la ville.", ["...","quit"]]
             },
 
+
+    "Tavernier":{
+        "nom": "Tavernier",
+        "introduction":["T'mas l'air perdu toi", 
+                        ["J'ai besoin d'aide, s'il vous plait", "1"],
+                        ["Pas du tout. Donnez moi une chambre", "7"],   
+                        ["Oui c'est le cas, vous pouvez m'expliquer où on est ?", "3"]
+                        ],
+        "1":["Calme ptit gars, il s'passe quoi.", 
+            ["Je ne sais pas, j'aimerai bien savoir je vous avoue","4"],
+            ["J'ai l'impression de m'être téléporté ici, tout est flou je vous avoue", "6"]
+            
+        ],
+        "3":["Bienv'nue dans mon échope ptit gars! 'La dernière goutte', Number one de Riolda je t'l'assure, plus belle ville d'Freldia",
+            ["Ah mais oui, évidemment ! Je n'ai entendu que du bien de votre échope. Vous auriez une chambre de disponible ? Pour passer la nuit.", "5"],
+            ["Une échope banale avec un tavernier tout aussi banale en somme", "7"]
+        ],
+        "4":["Pas sur de p'voir t'aider pour ça p'tit gars.",
+            ["On est où là ?", "3"],
+            ["Vous auriez une chambre pour moi ?", "5"]
+        ],
+        "5":["Tiens je te donne les clés de la 3, je te l'offre, t'as bien l'air d'avoir b'soin de ça.",
+            ["Oh ! merci beaucoup", "quit"]
+        ],
+        "6":["Ouhlaaa, peu pour moi ces histoires glauque. Bon vu que t'as l'air pas très bien je veux bien te loger.",
+            ["C'est vrai ?", "5"]
+        ],
+        "7":["Si t'as rien pour payer, je te laisse partir de là ptit gars" ,
+            ["...","quit"]
+        ]
+    },
+    "Mage":{
+        "nom":"Mage",
+        "introduction":["Que veux-tu ?",
+                        ["apprendre la magie !","1"]],
+        "1":["c'est dur la magie. Trop dur pour toi",
+             ["...","2"],
+             ["steuplait steuplait","2"]],
+        "2":["Bon Ok mais vite fait alors",
+             ["Ouaaaip merci","3"]],
+        "3":["C'est super simple : tu dis les formules magiques et c'est bon",
+             ["Juste ça ?","4"]],
+        "4":["Oui, allez laisse moi tranquille maintenant",
+            ["sérieux ?","quit"]]
+    }
 }
 """
 PNJ_dialogues contient les PNJ
@@ -118,6 +159,9 @@ def dialoguer_avec_PNJ(nom:str,gameState):
         un_seul_choix = len(PNJ[Stade_de_la_conversation])==2
         if un_seul_choix:                       #cas où on peut juste aller à la suite
             print("Entrée pour continuer")
+            print()
+            print("Q/q pour quitter")
+            print()
         else:                                   #cas où on peut choisir
             for choix in range(1,len(PNJ[Stade_de_la_conversation])):
                 choix_possibles.append(str(choix))
@@ -125,8 +169,9 @@ def dialoguer_avec_PNJ(nom:str,gameState):
             #print tous les choix possibles de discussion
             for texteId in choix_possibles:
                 print("    ", texteId,":",PNJ[Stade_de_la_conversation][int(texteId)][0])
-        print()
-        print("     q pour quitter")
+            print()
+            print("     Q/q pour quitter")
+            print()
 
 
         #récupérer le choix de l'utilisateur
