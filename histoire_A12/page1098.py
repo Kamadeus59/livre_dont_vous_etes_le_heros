@@ -5,12 +5,13 @@ def page1098(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
+    interface.interface([interface.dic_interface("Parler au Caillou (C)", "Gris", 35)]) #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["Il y a un caillou sur le sol"] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
+
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -23,10 +24,12 @@ def page1098(gameState: dict) -> int:
             res, deplacement_reussi = move(gameState,gameState["ID_map"])
             if deplacement_reussi:
                 interface_fonctionne = False
-        elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
+        elif action=="o" or action=="O": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
             interface.interface()
+        elif action=="c" or action=="C":
+            personnages_non_joueurs.dialoguer_avec_PNJ("Caillou",gameState)
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

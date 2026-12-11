@@ -150,9 +150,7 @@ def premiere_visite(gameState):
     res = False
     X = gameState["position"][0]
     Y = gameState["position"][1]
-    print(gameState["lieux visités"][Y][X])
     if gameState["lieux visités"][Y][X] == "inconnu" or gameState["lieux visités"][Y][X] == "premiere description faite":
         gameState["lieux visités"][Y][X] = "connu"
         res = True
-    print(gameState["lieux visités"][Y][X])
     return res

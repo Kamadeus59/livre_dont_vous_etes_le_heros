@@ -1,5 +1,6 @@
 
 from OUTILS.importation import * #Import toutes nos dépendances en une ligne. (voir fichier OUTILS/importation.py)
+import time
 
 def page1110(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
@@ -8,12 +9,13 @@ def page1110(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = ["Vous arrivez à la porte nord de la ville. Un garde est devant l'entrée."] #Description du lieu
+    description : list = ["Vous arrivez à la porte nord de la ville. Un garde est devant l'entrée."] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
 
     if map.premiere_visite(gameState):
-        print("ok")
+        affichage_texte.afficher(["Le garde vous interpelle"])
+        time.sleep(1)
         personnages_non_joueurs.dialoguer_avec_PNJ("Garde avant magie", gameState)
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.

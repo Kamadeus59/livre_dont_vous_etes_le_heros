@@ -77,6 +77,23 @@ PNJ_dialogues : dict = {
                  ["...","6"]],
             "6":["Il est dans le manoir au sud-ouest de la ville.", ["...","quit"]]
         },
+    "Caillou":{
+                "nom":"Caillou",
+                "introduction":["...",
+                                ["Oh un caillou","1"]],
+                "1":["...",
+                        ["Tu ne parles pas ?","2"]],
+                "2":["...",
+                        ["Logique en vrai","quit"],
+                        ["Bon parle là","1"]],
+                "3":["Tu as l'air vraiment pas très fort",
+                        ["...","4"]],
+                "4":["Tu ferais pas un mètre tu serais déjà mort",
+                        ["Ah oui ?","5"]],
+                "5":["Va au moins apprendre la magie avec le mage Harry ?",
+                     ["...","6"]],
+                "6":["Il est dans le manoir au sud-ouest de la ville.", ["...","quit"]]
+            },
 
 }
 """
@@ -113,7 +130,7 @@ def dialoguer_avec_PNJ(nom:str,gameState):
 
 
         #récupérer le choix de l'utilisateur
-        Choix_de_l_utilisateur = input(">")
+        Choix_de_l_utilisateur = input(">>>")
 
         if un_seul_choix and Choix_de_l_utilisateur=="":
             Choix_de_l_utilisateur = "1"
@@ -137,5 +154,7 @@ def dialoguer_avec_PNJ(nom:str,gameState):
         #si on est dans la dernière interaction de la conversation 
         if Stade_de_la_conversation == "quit":
             Conversation_en_cours = False
+
+            
             
 
