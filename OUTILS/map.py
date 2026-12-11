@@ -42,7 +42,7 @@ def move(gameState : dict ,originalTile) -> list:
     Xdeplacement = 0
     Ydeplacement = 0
     print("Nord : N   Sud : S")
-    print("Est : E    Ouest : O")
+    print("Ouest : O    Est : E")
     while not validAnswer:
         
         direction = input("Par où allez vous ?")

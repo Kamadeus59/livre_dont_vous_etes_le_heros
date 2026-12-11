@@ -54,7 +54,7 @@ PNJ_dialogues : dict = {
                 ["...","4"]],
         "4":["Mieux vaut éviter de donner à manger aux monstres gratuitement",
                 ["Ah oui ?","5"]],
-        "5":["Va au moins apprendre la magie avec le mage Harry, il est dans la chapelle en plein milieu de la ville",["...","6"]],
+        "5":["Va au moins apprendre la magie avec le mage Harry, il est dans la chapelle en plein milieu de la ville",["...","quit"]],
     },
     "Tavernier":{
         "nom": "Tavernier",
@@ -77,16 +77,41 @@ PNJ_dialogues : dict = {
             ["Vous auriez une chambre pour moi ?", "5"]
         ],
         "5":["Tiens je te donne les clés de la 3, je te l'offre, t'as bien l'air d'avoir b'soin de ça.",
-            ["Oh ! merci beaucoup", "quit"]
+            ["Oh ! merci beaucoup", "nuit"]
         ],
         "6":["Ouhlaaa, peu pour moi ces histoires glauque. Bon vu que t'as l'air pas très bien je veux bien te loger.",
             ["C'est vrai ?", "5"]
         ],
         "7":["Si t'as rien pour payer, je te laisse partir de là ptit gars" ,
-            ["...","quit"]
+            ["...","7"]
+        ],
+        "8" :  ["Alors la nuit était bonne ?", 
+                ["Oui merci beaucoup", "9"]
+        ],
+        "9" : [" Si t'as repris toutes tes forces, je te conseil de parler aux passants dans la rue dehors, ils ont des tas de choses à t'apprendre", 
+               ["D'accord merci", "quit"]
         ]
+    },
+    "John" : {
+        "nom" : "John",
+        "introduction" : ["Comment puis-je t'aider jeune homme ?",
+                         ["Vous pouvez m'expliquer où on est ?", "1"],
+                         ["Que peut on faire ici ?", "2"] 
+                        ],
+        "1": ["Nous sommes à Riolda, ville commerçante, la plus grande du monde de Freldia.",
+              ["Merci beaucoup, il y a des choses à faire ici ?", "2"]
+        ],
+        "2": ["Oui bien sur ! En ce moment, il parait que le mage Harry attends des étudiants pour leur apprendre la magie, il a tellement à nous apprendre.",
+            ["Où se trouve t'il ?", "3"]
+        ],
+        "3" : ["Si tu va vers le sud ouest tu devrait le rencontrer, il est dans le chateau de la ville.",
+               ["Merci bien, je vous en dois une", "quit"]
+        ]
+            
+
     }
 }
+
 """
 PNJ_dialogues contient les PNJ
 Un PNJ contient plusieurs états de conversation
@@ -110,7 +135,7 @@ def dialoguer_avec_PNJ(nom:str,gameState):
         if un_seul_choix:                       #cas où on peut juste aller à la suite
             print("Entrée pour continuer")
             print()
-            print("Q/q pour quitter")
+            print("q pour quitter")
             print()
         else:                                   #cas où on peut choisir
             for choix in range(1,len(PNJ[Stade_de_la_conversation])):
@@ -120,7 +145,7 @@ def dialoguer_avec_PNJ(nom:str,gameState):
             for texteId in choix_possibles:
                 print("    ", texteId,":",PNJ[Stade_de_la_conversation][int(texteId)][0])
             print()
-            print("     Q/q pour quitter")
+            print("     q pour quitter")
             print()
 
 

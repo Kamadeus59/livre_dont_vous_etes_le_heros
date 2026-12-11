@@ -7,7 +7,6 @@ def interface(options = None):
     '''
     if options == None:
         options = [*interface_de_base()]
-        print(options)
     ascii_interface.afficher_menu(options)
     #afficher le menu
     validAnswer = False
