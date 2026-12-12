@@ -170,17 +170,17 @@ Chaque choix contient : son texte dis par le joueur PUIS l'état de conversation
 Si il n'y a qu'un choix : le choix est pris en appuyant sur entrée
 """
 def dialoguer_avec_PNJ(nom:str,gameState):
-    PNJ = PNJ_dialogues[nom]
-    Conversation_en_cours = True
-    Stade_de_la_conversation = "introduction"
+    PNJ : dict = PNJ_dialogues[nom]
+    Conversation_en_cours : bool = True
+    Stade_de_la_conversation : str = "introduction"
     while Conversation_en_cours: #un passage de la boucle : un choix et on affiche le texte du joueur.
         print()
-        print(f"----------->                {PNJ_dialogues[nom]["nom"]} :    ",end ="")
-        afficher([PNJ[Stade_de_la_conversation][0]],0.05)
+        print(f"----------->                {PNJ_dialogues[nom]['nom']} :    ",end ="")
+        afficher([PNJ[Stade_de_la_conversation][0]],0.05) #on affiche le texte prononcé par le PNJ
         print()
 
-        #print tous les choix possibles et les mettre dans choix_possibles
-        choix_possibles = []
+        #print toutes les réponses possibles et les mettre dans choix_possibles
+        choix_possibles : list = []
         un_seul_choix = len(PNJ[Stade_de_la_conversation])==2
         if un_seul_choix:                       #cas où on peut juste aller à la suite
             print("Entrée pour continuer")
@@ -200,10 +200,10 @@ def dialoguer_avec_PNJ(nom:str,gameState):
 
 
         #récupérer le choix de l'utilisateur
-        Choix_de_l_utilisateur = input(">>>")
+        Choix_de_l_utilisateur : str = input(">>>")
 
         if un_seul_choix and Choix_de_l_utilisateur=="":
-            Choix_de_l_utilisateur = "1"
+            Choix_de_l_utilisateur = "1"    #on ne peux choisir que le 1
         else: #vérification que le choix est valide
             while (not Choix_de_l_utilisateur.isdigit() or not (Choix_de_l_utilisateur in choix_possibles)) and (not Choix_de_l_utilisateur=="q" or Choix_de_l_utilisateur=="Q"):
                 print("Entre un choix valide !")
@@ -215,7 +215,7 @@ def dialoguer_avec_PNJ(nom:str,gameState):
         else:
             if PNJ[Stade_de_la_conversation][int(Choix_de_l_utilisateur)][0] != "":
                 print()
-                print(f"----------->                {gameState["nom"]} :    ",end ="")
+                print(f"----------->                {gameState['nom']} :    ",end ="") #on fait parler le joueur
                 afficher([PNJ[Stade_de_la_conversation][int(Choix_de_l_utilisateur)][0]],0.05)
                 print()
                 time.sleep(1.5) #attendre un peu avant de passer à la boucle suivante (temps de réaction du PNJ)
