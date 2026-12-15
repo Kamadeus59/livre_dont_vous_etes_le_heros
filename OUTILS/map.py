@@ -18,7 +18,7 @@ def afficher_map_legend(gameState: dict):
     ascii_map.legende_map()
 
 def move(gameState : dict ,originalTile) -> list:
-    map_de_biomes = [
+    map_de_biomes : list = [
         [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12],
         [12, 2, 2, 2, 9, 9, 11, 11, 9, 9, 3, 3, 3, 12],
         [12, 2, 2, 2, 9, 9, 11, 11, 9, 9, 3, 3, 3, 12],
@@ -38,14 +38,14 @@ def move(gameState : dict ,originalTile) -> list:
     '''
     Permet de déplacer le joueur sur la map.
     '''
-    validAnswer = False
-    Xdeplacement = 0
-    Ydeplacement = 0
+    validAnswer : bool = False
+    Xdeplacement : int = 0
+    Ydeplacement : int = 0
     print("Nord : N   Sud : S")
     print("Ouest : O    Est : E")
     while not validAnswer:
         
-        direction = input("Par où allez vous ?")
+        direction :str = input("Par où allez vous ?")
         validAnswer = True
         if direction == "N" or direction=="n":
             Ydeplacement = -1
@@ -62,8 +62,6 @@ def move(gameState : dict ,originalTile) -> list:
     position : tuple= gameState["position"]
     map : list= gameState["map"]
 
-    if map_de_biomes[gameState["position"][1]][gameState["position"][0]] != 10:
-        pass
 
 
     newPosition : tuple= (position[0]+Xdeplacement, position[1]+Ydeplacement)
@@ -82,10 +80,10 @@ def move(gameState : dict ,originalTile) -> list:
         gameState["ID_map"] = Id
         gameState["position"]= newPosition
         res = int(Id)
-    return res, deplacement_reussi
+    return res, deplacement_reussi #renvoie le nom de la page suivante, et un indicateur de réussite
 
 def narrateur(gameState, description):
-    map_de_biomes = [
+    map_de_biomes :list = [
             [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12],
             [12, 2, 2, 2, 9, 9, 11, 11, 9, 9, 3, 3, 3, 12],
             [12, 2, 2, 2, 9, 9, 11, 11, 9, 9, 3, 3, 3, 12],
@@ -101,7 +99,7 @@ def narrateur(gameState, description):
             [12, 6, 6, 6, 3, 7, 7, 4, 4, 4, 4, 1, 1, 12],
             [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
         ]
-    noms_de_biomes_sortant = {
+    noms_de_biomes_sortant :dict= {
         2 : "une forêt",
         9 : "une région glaciale avec de la neige partout partout",
         11: "un lac gelé. Vous manquez de vous tauler",
@@ -113,7 +111,7 @@ def narrateur(gameState, description):
         7 : "une rivière",
 
     }
-    noms_de_biomes_entrant = {
+    noms_de_biomes_entrant :dict= {
         2 : "la forêt",
         9 : "la région glaciale avec de la neige partout partout",
         11: "le lac gelé. Vous manquez de vous tauler",
@@ -125,8 +123,8 @@ def narrateur(gameState, description):
         7 : "la rivière"
     }
 
-    ancien_biome = noms_de_biomes_entrant[map_de_biomes[gameState["ancienne position"][1]][gameState["ancienne position"][0]]]
-    nouveau_biome = noms_de_biomes_sortant[map_de_biomes[gameState["position"][1]][gameState["position"][0]]]
+    ancien_biome :str = noms_de_biomes_entrant[map_de_biomes[gameState["ancienne position"][1]][gameState["ancienne position"][0]]]
+    nouveau_biome :str= noms_de_biomes_sortant[map_de_biomes[gameState["position"][1]][gameState["position"][0]]]
 
     if map_de_biomes[gameState["ancienne position"][1]][gameState["ancienne position"][0]] == map_de_biomes[gameState["position"][1]][gameState["position"][0]]:
         pass
@@ -134,22 +132,22 @@ def narrateur(gameState, description):
         print(f"Vous quittez {ancien_biome} et arrivez dans {nouveau_biome}")
 
     #affichage de la narration spécifique
-    X = gameState["position"][0]
-    Y = gameState["position"][1]
+    X : int = gameState["position"][0]
+    Y : int = gameState["position"][1]
     if gameState["lieux visités"][Y][X]=="inconnu": # si le lieux est inconnu, afficher la description. (Juste la première fois)
         affichage_texte.afficher(description)
         gameState["lieux visités"][Y][X]="premiere description faite"
 
 def nom_page_courante(gameState):
-    map = gameState["map"]
-    positionX = gameState["position"][1]
-    positionY = gameState["position"][0]
+    map:list = gameState["map"]
+    positionX:int = gameState["position"][1]
+    positionY:int  = gameState["position"][0]
     return (map[positionX][positionY])
 
 def premiere_visite(gameState):
-    res = False
-    X = gameState["position"][0]
-    Y = gameState["position"][1]
+    res:bool = False
+    X:int = gameState["position"][0]
+    Y:int = gameState["position"][1]
     if gameState["lieux visités"][Y][X] == "inconnu" or gameState["lieux visités"][Y][X] == "premiere description faite":
         gameState["lieux visités"][Y][X] = "connu"
         res = True

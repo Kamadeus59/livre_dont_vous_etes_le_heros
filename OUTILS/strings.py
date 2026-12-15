@@ -1,2 +1,2 @@
-def Input():
+def Input() -> str:
     return("")
