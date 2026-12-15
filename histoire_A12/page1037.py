@@ -5,10 +5,10 @@ def page1037(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface([{"texte" : "Boulangerie (B)", "couleur" : "Bleu", "largeur" : 35}]) #Afficher l'interface par défaut
+    interface.interface([{"texte" : "Boulangerie (B)", "couleur" : "Bleu", "largeur" : 35},interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]) #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["Vous êtes au centre du village.","Il y a une boulangerie."] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
 

@@ -129,7 +129,7 @@ def narrateur(gameState, description):
     nouveau_biome = noms_de_biomes_sortant[map_de_biomes[gameState["position"][1]][gameState["position"][0]]]
 
     if map_de_biomes[gameState["ancienne position"][1]][gameState["ancienne position"][0]] == map_de_biomes[gameState["position"][1]][gameState["position"][0]]:
-        print(f"Vous êtes toujours dans {nouveau_biome}")
+        pass
     else:
         print(f"Vous quittez {ancien_biome} et arrivez dans {nouveau_biome}")
 
