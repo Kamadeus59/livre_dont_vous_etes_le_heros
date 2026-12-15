@@ -5,7 +5,7 @@ def page1122(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    
+
     action : str = "" #Initialiser le choix de l'utilisateur    
     X = gameState["position"][0]
     Y = gameState["position"][1]

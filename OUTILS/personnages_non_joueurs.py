@@ -220,7 +220,36 @@ PNJ_dialogues : dict = {
              ["...","quit"]],
         "5":["Écoute tes ennemis autant que tes amis. Les deux ont des raisons de te mentir.",
              ["Je m'en souviendrai","quit"]]
+    },
+    "Aventurier":{
+        "nom":"Rémi Bernard",
+        "introduction":["Que viens-tu faire par ici, si proche du roi des dragons",
+                        ["Du roi des dragons ?","1"],
+                        ["Je viens arracher le roi des dragons","2"],
+                        ["Je visite","quit"]],
+        "1":["Oui, tu sais le dragon qui terrorise le monde entier ? ",
+                ["Et pourquoi pas ?","3"],
+                ["Vous vous trompez","4"]],
+        "2":["Oooh c'est vrai ? Tu nous délivrerais de son emprise ?",
+                ["Oui !","4"]],
+        "3":["D'accord ! fais bien attention à toi, ne va pas dans le cratère, le roi des dragon y vit..",
+                ["Le roi des dragons ?","1"],
+                ["Ok !","quit"]],
+        "4":["Tu serais notre héros. Il faut que tu sois très fort pour le battre. Tu te sens prêt ?",
+                ["Oui Carrément !","10"],
+                ["Je ne sais pas comment m'améliorer...","5"]],
+        "5":["Ah oui ? Eh bien, il n'y a rien de tel que l'entraînement. Entraîne toi à prononcer les formules, et améliore tes timings lors du combat à l'épée !",
+                ["D'accord ! je pense que je suis prêt.","10"],
+                ["Comment améliorer mon arme ?","6"]],
+        "6":["Eh bien, tu peux trouver des meilleurs armes en te promenant dans le monde ! les armes ont une difficulté et une puissance, essaie de trouver une arme puissante, mais pas trop difficile à utiliser !",
+             ["Une difficulté ?","7"],
+             ["D'accord ! Si je trouve une meilleure arme, je la prendrai !","10"]],
+        "7":["Oui, une arme plus difficile demande d'avoir des bons réflexes, et d'avoir un bon sens du timing !",
+             ["d'accord !","10"]],
+        "10":["Eh bien, je te souhaite bonne chance, et que tu accomplisses ton destin !",
+              ["Compte sur moi !","quit"]]
     }
+
 } | personnages_par_ia.get()
 
 

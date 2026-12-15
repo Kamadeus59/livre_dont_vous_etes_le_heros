@@ -5,12 +5,13 @@ def page1044(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["Vous êtes à l'ouest de la ville.","Un aventurier est en train de refaire ses lacets."] #Description du lieu
+    options_d_interface = [interface.dic_interface("Parler avec l'aventurier (P)", "Vert",35),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
 
     narrateur(gameState, description) #Afficher la narration
+    interface.interface(options_d_interface)
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -26,7 +27,9 @@ def page1044(gameState: dict) -> int:
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface(options_d_interface)
+        elif action=="P" or action=="p":
+            personnages_non_joueurs.dialoguer_avec_PNJ("Aventurier",gameState)
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     
