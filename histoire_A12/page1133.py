@@ -5,7 +5,7 @@ def page1133(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface_options = [interface.dic_interface("Entrer dans le Manoir (E)", "Blanc", 35),*interface.interface_de_base()]
+    interface_options = [interface.dic_interface("Entrer dans le Manoir (E)", "Blanc", 100),*interface.interface_de_base()]
     interface.interface(interface_options) #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur

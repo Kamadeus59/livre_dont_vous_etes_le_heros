@@ -7,7 +7,9 @@ def menu() -> dict:
         "position" : (2,11), # postion[0] = X, postion[1] = Y /// 1002 = [1,2]
         "ancienne position":(2,11),
         "ID_map" : 1122, #l'id de la tuile sur laquelle on est. Départ : 1001 
-        "lieux visités" :[]
+        "lieux visités" :[],
+        "vie" : 10,
+        "magie_débloquée" : False
     }
     iteration_page = 1
     for y in range(14):

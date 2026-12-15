@@ -31,8 +31,9 @@ def page11331(gameState: dict) -> int:
         elif action=="p" or action=="P":
             personnages_non_joueurs.dialoguer_avec_PNJ("Mage", gameState)
             time.sleep(2)
-            affichage_texte.afficher(["Après de longs mois d'entrainement, vous maitrisez la magie ! Prochaine étape : la ville du nord est !"])
-        elif action=="s" or action =="S":
+            combat.combat(gameState, "goblin")
+            affichage_texte.afficher(["Après ce combat d'anthologie, vous maitrisez la magie ! Prochaine étape : la ville du nord est !"])
+            gameState["magie_débloquée"] = True
             res = 1133
             interface_fonctionne = False
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide

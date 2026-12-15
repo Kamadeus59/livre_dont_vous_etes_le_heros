@@ -40,7 +40,6 @@ def page1122(gameState: dict) -> int:
         narrateur(gameState,description)
     interface.interface([interface.dic_interface("Taverne (T)", "Orange", 35), interface.dic_interface("Parler aux passants (P)", "Vert", 55), *interface.interface_de_base()]) #Afficher l'interface par défaut
 
-
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
         action = str(input(strings.Input()))    #Récupérer le choix du joueur

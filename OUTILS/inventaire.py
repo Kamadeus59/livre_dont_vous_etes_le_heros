@@ -6,6 +6,7 @@ def ouvrir_inventaire(gameState : dict):
 
     Retourne le dictionnaire gameState mis à jour.
     """
-    print(gameState["inventaire"])
+    print("Voici votre inventaire :", gameState["inventaire"])
+    print("Vous avez", gameState["vie"], "points de vie")
 
     # A IMPLEMENTER
