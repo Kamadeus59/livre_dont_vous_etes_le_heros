@@ -110,14 +110,8 @@ def combat(longueur: int, timing: int):
             print("\r" + reponse, end="", flush=True)
     print()
     if reponse == texte:
-        if len(texte) - timing <= 0:
-            dmg = 1
-        dmg = len(texte) - timing
-        print("Vous infligez", dmg, "dégats.")
-        return dmg
+        return 1
     else:
-        dmg = 0
-        print("Vous n'infligez aucun dégat")
-        return dmg
+        return 2
         
 

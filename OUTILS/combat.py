@@ -1,44 +1,180 @@
 from OUTILS import combat_epee
 from OUTILS import combat_litteraire
 from OUTILS import affichage_texte
+import random
+import time
+import os
+def liste_incantation(numero :int):
+    liste_incan = [
+        ["\033[3mQue les flammes de l'enfer s'ouvrent à moi et m'aident à carboniser mon ennemi\033[0m", "\033[3mDéflagration du Purgatoire !\033[0m"],
+        ["\033[3mQue les cieux s'assombrissent et que la foudre divine s'abatte sur mon adversaire\033[0m", "\033[3mJugement Céleste !\033[0m"],
+        ["\033[3mQue les vents déchaînés emportent tout sur leur passage et déchirent les chairs de mon ennemi\033[0m", "\033[3mTempête du Néant !\033[0m"],
+        ["\033[3mQue les profondeurs de la terre engloutissent mon adversaire et l'écrasent sous leur poids\033[0m", "\033[3mSéisme du Titan !\033[0m"],
+        ["\033[3mQue les eaux anciennes se déchaînent et submergent celui qui ose me défier\033[0m", "\033[3mCourroux des Abysses !\033[0m"],
+        ["\033[3mQue les ténèbres éternelles enveloppent mon ennemi et consument son âme\033[0m", "\033[3mÉtreinte du Néant !\033[0m"],
+        ["\033[3mQue mille lames de glace transpercent celui qui se dresse devant moi\033[0m", "\033[3mPrison du Zéro Absolu !\033[0m"],
+        ["\033[3mQue les flammes sacrées purifient cette terre de toute présence impure\033[0m", "\033[3mSentence du Phénix !\033[0m"],
+        ["\033[3mQue les ombres de ce monde se lèvent et dévorent mon adversaire\033[0m", "\033[3mDanse des Spectres !\033[0m"],
+        ["\033[3mQue la puissance des anciens dragons s'éveille en moi et réduise mon ennemi en cendres\033[0m", "\033[3mSouffle Draconique !\033[0m"],
+        ["\033[3mQue les chaînes des enfers surgissent des profondeurs et emprisonnent mon adversaire\033[0m", "\033[3mGeôle Infernale !\033[0m"],
+        ["\033[3mQue la lumière des astres perce les cieux et frappe mon ennemi de toute sa puissance\033[0m", "\033[3mLance Stellaire !\033[0m"],
+        ["\033[3mQue le sang des anciens rois réveille la puissance oubliée et anéantisse mon adversaire\033[0m", "\033[3mHéritage des Anciens !\033[0m"],
+        ["\033[3mQue le temps lui-même se fige et condamne mon ennemi à l'immobilité éternelle\033[0m", "\033[3mArrêt du Destin !\033[0m"],
+        ["\033[3mQue les flammes du dragon primordial consument tout sur leur passage\033[0m", "\033[3mApocalypse Écarlate !\033[0m"]
+    ]
+    return liste_incan[numero]
 
-def biblio_monstre(numéro):
+def biblio_monstre(numéro : int): #généré par IA
     dic_monstre = {
-        "goblin" : 1
+        "goblin": {"vie": 1, "damage": 1},
+        "slime": {"vie": 1, "damage": 1},
+        "rat géant": {"vie": 2, "damage": 1},
+        "chauve-souris": {"vie": 2, "damage": 2},
+        "squelette": {"vie": 3, "damage": 2},
+        "loup": {"vie": 3, "damage": 3},
+        "orc": {"vie": 4, "damage": 3},
+        "araignée géante": {"vie": 4, "damage": 4},
+        "zombie": {"vie": 5, "damage": 3},
+        "golem de pierre": {"vie": 6, "damage": 4},
+        "troll": {"vie": 7, "damage": 5},
+        "harpie": {"vie": 7, "damage": 5},
+        "minotaure": {"vie": 8, "damage": 6},
+        "spectre": {"vie": 8, "damage": 7},
+        "chevalier maudit": {"vie": 9, "damage": 7},
+        "dragonnet": {"vie": 10, "damage": 8},
+        "démon": {"vie": 12, "damage": 9},
+        "hydre": {"vie": 14, "damage": 10},
+        "dragon ancien": {"vie": 18, "damage": 13},
+        "seigneur démoniaque": {"vie": 20, "damage": 15}
     }
     return dic_monstre[numéro]
 
-def combat(gameState, monstre):
-    vie_monstre = biblio_monstre(monstre)
-    while vie_monstre > 0:
+def biblio_armes(armes):
+    dic_d_armes = {
+        'épée en bois': ["1", "difficile"]
+    }
+    return dic_d_armes[armes]
+
+def coup_critique():
+    numero = random.randint(1, 8)
+    if numero == 1:
+        return True
+    return False
+
+
+def combat(gameState : dict, monstre : str) -> bool:
+    os.system("cls")
+
+    monstre_a_combattre = biblio_monstre(monstre)
+    vie_monstre = monstre_a_combattre["vie"]
+    degats_monstre = monstre_a_combattre["damage"]
+
+    choix = ""
+    fuite = False
+
+    while vie_monstre > 0 and choix != 3 and gameState["vie"] > 0 and fuite == False:
+        resultat = 0
         texte = [
-            "De quelle façon voulez-vous vous battre ?", 
+            "Choisissez votre prochaine attaque !",
+            "",
             "1 - A l'épée",
-            "2 - A la magie"
+            "2 - A la magie",
+            "3 - Fuir",
+            ""
         ]
+
         affichage_texte.afficher(texte)
         choix = input("")
-        if choix == "1": 
-            vie_monstre = vie_monstre - combat_epee.combat(gameState)
+
+        # ATTAQUE A L'EPEE
+        if choix == "1":
+            arme_actuel = int(biblio_armes(gameState["inventaire"][0])[0])
+            difficulté_arme = biblio_armes(gameState["inventaire"][0])[1]
+            resultat = combat_epee.combat(gameState, difficulté_arme)
+            if resultat == 1:
+                dmg = arme_actuel
+            else:
+                dmg = 0
+
+        # ATTAQUE MAGIQUE
         elif choix == "2":
-            texte2 = [
-                "De combien de caractère sera votre incantation ?"
-            ]
-            affichage_texte.afficher(texte2)
-            longueur = int(input(""))
-            if longueur <3 or longueur > 15:
-                print("choisissez une longueur acceptable")
-            texte3 = [
-                "Combien de temps disposez vous pour invoquer votre magie ?"
-            ]
-            affichage_texte.afficher(texte3)
-            temps = int(input(''))
-            vie_monstre = vie_monstre - combat_litteraire.combat(longueur, temps)
-        else: 
+            longueur = random.randint(3, 15)
+            print("")
+            print("Votre incantation comprendra", longueur, "lettres")
+            print("")
+            time.sleep(1)
+            temps = random.randint(3, 5)
+            print("Vous disposez de", temps, "secondes pour écrire votre incantation")
+            print("")
+            time.sleep(2)
+            resultat = combat_litteraire.combat(longueur, temps)
+
+            if resultat == 1:
+                dmg = max(1, longueur - temps)
+                if dmg > 5:
+                    os.system("cls")
+                    time.sleep(0.5)
+                    incantation = liste_incantation(random.randint(0, 14))
+                    affichage_texte.afficher(incantation, 0.01)
+                    print("")
+                    time.sleep(0.5)
+            else:
+                dmg = 0
+
+        # FUITE
+        elif choix == "3":
+            affichage_texte.afficher(["Vous fuyez ..."])
+            fuite = True
+            resultat = 0
+
+        # CHOIX INVALIDE
+        else:
             print("Choisissez un choix valide")
 
-    if vie_monstre <= 0: 
-        print('Le monstre est mort')
-    else: 
-        print("Vous êtes mort")
-        return -1 
+        # GESTION DES DEGATS
+        if resultat == 1:
+
+            if coup_critique():
+                time.sleep(1)
+                print("")
+                affichage_texte.afficher(["VOUS INFLIGEZ UN COUP CRITIQUE !"])
+                dmg = dmg * 2
+
+            print("")
+            if dmg > 5:
+                print ("VOUS INFLIGEZ", dmg, "degats")
+            else : 
+                print("Vous infligez", dmg, "dégats.")
+
+            vie_monstre -= dmg
+
+            if vie_monstre > 0:
+                print("")
+                print("Le monstre a maintenant", vie_monstre, "points de vie")
+                print("")
+
+        elif resultat != 0:
+            print("")
+            print("Votre attaque a échoué !")
+
+        # ATTAQUE DU MONSTRE
+        if vie_monstre > 0 and resultat != 1 and resultat != 0:
+
+            gameState["vie"] -= degats_monstre
+
+            print("")
+            print("LE MONSTRE VOUS INFLIGE", degats_monstre, "DÉGÂTS")
+            print("")
+            print("Vous possédez", gameState["vie"], "points de vie")
+            print("")
+
+    # FIN DU COMBAT
+    if vie_monstre <= 0:
+        affichage_texte.afficher["Le monstre est mort !"]
+        gameState["vie"] = 10
+        return True
+
+    elif gameState["vie"] <= 0:
+        print("Vous êtes mort ...")
+        return False
+     

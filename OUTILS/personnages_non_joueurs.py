@@ -53,10 +53,10 @@ PNJ_dialogues : dict = {
                 ["Pourquoi tant mieux ?","3"]],
         "3":["Tu m'as pas vraiment l'air costaud toi",
                 ["...","4"]],
-        "4":["Tu ferais pas un mètre tu serais déjà mort",
+        "4":["Tu ferais pas un mètre que tu serais déjà mort",
                 ["Ah oui ?","5"]],
         "5":["Va au moins apprendre la magie avec le mage Harry ?",
-             ["...","6"]],
+             ["Je veux bien mais il est où ?","6"]],
         "6":["Il est dans le manoir au sud-ouest de la ville.", ["...","quit"]]
     },
     "Garde":{
@@ -151,16 +151,25 @@ PNJ_dialogues : dict = {
     "Mage":{
         "nom":"Mage",
         "introduction":["Que veux-tu ?",
-                        ["apprendre la magie !","1"]],
-        "1":["c'est dur la magie. Trop dur pour toi",
-             ["...","2"],
-             ["steuplait steuplait","2"]],
-        "2":["Bon Ok mais vite fait alors",
-             ["Ouaaaip merci","3"]],
+                        ["apprendre la magie !","1"]
+        ],
+        "1":["Vois tu, c'est extrémement compliqué la magie. Trop dur pour toi",
+             ["Aie ...","2"],
+             ["Steuplait, Steuplait","2"]
+            ],
+        "2":["... Après tout j'ai du temps devant moi, mais vite fait alors",
+             ["Vraiment ? Merci beaucoup !","3"]
+             ],
         "3":["C'est super simple : tu dis les formules magiques et c'est bon",
-             ["Juste ça ?","4"]],
+             ["C'est ... Juste ça ?","4"]
+             ],
         "4":["Oui, allez laisse moi tranquille maintenant",
-            ["sérieux ?","quit"]],
+            ["Sérieux ?, et je me débrouille comme ça ?","5"],
+            ["J'ai besoin d'entrainement !", "5"]
+            ],
+        "5" : ["Bon bon bon, je te créer un entrainement mais après tu me laisse en paix ... Tiens un petit gobelin, tu vas pouvoir t'entrainer dessus",
+             ["Merci Mage Harry, je vous suis redevable", "quit"]
+        ]
     },
     "John" : {
         "nom" : "John",
@@ -297,11 +306,14 @@ def dialoguer_avec_PNJ(nom:str,gameState):
             Choix_de_l_utilisateur = "1"    #on ne peux choisir que le 1
         else: #vérification que le choix est valide
             while (not Choix_de_l_utilisateur.isdigit() or not (Choix_de_l_utilisateur in choix_possibles)) and (not Choix_de_l_utilisateur=="q" or Choix_de_l_utilisateur=="Q"):
+                print("")
                 print("Entre un choix valide !")
-                Choix_de_l_utilisateur = input(">")
+                print("")
+                Choix_de_l_utilisateur = input(">>>")
 
         #traitement du choix
         if Choix_de_l_utilisateur == "q" or Choix_de_l_utilisateur =="Q":
+            print("Vous fuyez la conversation")
             Conversation_en_cours = False
         else:
             if PNJ[Stade_de_la_conversation][int(Choix_de_l_utilisateur)][0] != "":

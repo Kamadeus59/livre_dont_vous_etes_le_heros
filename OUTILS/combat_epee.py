@@ -2,27 +2,50 @@ import time
 import msvcrt
 from OUTILS import affichage_texte
 import os
-
-def biblio_armes(armes):
-    dic_d_armes = {
-        'épée en bois': 1
+import random
+def biblio_combats(type):
+    biblio_facile = {
+        1 : "━━━━━━━━━━━━━━━━━━━━░░░░░░░░░░░░░░░░░░░░░░░░░░━━━━━━━━━━━━━━━━━━━━━━━━",
+        2 : "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━░░░░░░░░░░░░░░░░░░░░░░░░░━━━━━━━━━━━━━",
+        3 : "━━━━━━━━━━━━━░░░░░░░░░░░░░░░░░░━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        4 : "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━░░░░░░░░░░░░░░░░░░░░░░░━━━━━━━━━━━━━━━━━",
+        5 : "━━━━━━━░░░░░░░░░░░░░░░░░░░░░░░░━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
     }
-    return dic_d_armes[armes]
 
+    biblio_moyen = {
+        1 : "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━░░░░░░░░░░░░░░░━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        2 : "━━━━━━━━░░░░░░░░░░░░░░░░░━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        3 : "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━░░░░░░░░░░░░━━━━━━━━━━━━━━━━━━━━",
+        4 : "━━━━━━━━━━━━━━━━━━━━━━━━━━━░░░░░░░░░░░░░━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        5 : "━━━━━━━━━━━━━━━━━━━━━░░░░░░░░░░░░░━━━━━━━━━━━━━━━━━━━━",
+    }
 
-def combat(gameState):
-    arme_actuel = biblio_armes(gameState["inventaire"][0])
-    dmg = 0
+    biblio_difficile = {
+        1 : "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━░░░░░░░░━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        2 : "━━━━━━━━░░░░░░░░━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        3 : "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━░░░░░░░━━━━━━━━",
+        4 : "━━━━━━━━━━━━━━━━━━━━━━░░░░░░░━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        5 : "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━░░░░░░░━━━━━━━━━━━━",
+    }
+    
+
+    if type == "facile":
+        return biblio_facile[random.randint(1,5)]
+    elif type == "moyen":
+        return biblio_moyen[random.randint(1,5)]
+    elif type == "difficile":
+        return biblio_difficile[random.randint(1,5)]
+
+def combat(gameState, type):
     erreur = 0
+    dic_temps = {"facile" : [0.01, 0.02, 0.03, 0.04],
+                 "moyen" : [0.02, 0.03, 0.04],
+                 "difficile" : [0.02, 0.03]}
+    temps = random.randint(0, len(dic_temps[type]) - 1)
     os.system("cls")
-
     while erreur != 1:
-        a = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━░░░░░░░░░░░░░░░░░░░░░━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        longueur = len(a)
-
-        # Affichage initial de toute la chaîne
-        time.sleep(1)
-
+        affichage = biblio_combats(type)
+        longueur = len(affichage)
         # Affichage progressif
         i = 0
         termine = False
@@ -32,22 +55,15 @@ def combat(gameState):
                 touche = msvcrt.getwch()
                 if touche == "\r":
                     termine = True
+            if time.time() - debut >= dic_temps[type][temps]:
 
-            if time.time() - debut >= 0.05  :
-                a2 = a[:i] + "|" + a[i:]
+                affichage2 = affichage[:i] + "|" + affichage[i:]
                 i += 1
                 debut = time.time()
-
-                print("\r" + a2, end="", flush=True)
-
+                print("\r" + affichage2, end="", flush=True)
         print()
-
-        if termine and a2[i-2] == "░":
-            dmg = arme_actuel
-            erreur = 1
+        if termine and affichage2[i-2] == "░":
+            return 1
         else:
-            dmg = 0
-            erreur = 1
-
-    print("Dégâts infligés :", dmg)
-    return 1
+            return 2
+            

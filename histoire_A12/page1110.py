@@ -6,7 +6,7 @@ def page1110(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    options_d_interface = [interface.dic_interface("Parler au garde (G)", "Rouge", 35), *interface.interface_de_base()]
+    options_d_interface = [interface.dic_interface("Parler au garde (G)", "Orange", 100), *interface.interface_de_base()]
     interface.interface(options_d_interface) #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
@@ -14,10 +14,12 @@ def page1110(gameState: dict) -> int:
 
     narrateur(gameState, description) #Afficher la narration
 
-    if map.premiere_visite(gameState):
+    if gameState["magie_débloquée"] == False:
         affichage_texte.afficher(["Le garde vous interpelle"])
         time.sleep(1)
         personnages_non_joueurs.dialoguer_avec_PNJ("Garde avant magie", gameState)
+    else:
+        personnages_non_joueurs.dialoguer_avec_PNJ("Garde", gameState)
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -29,12 +31,14 @@ def page1110(gameState: dict) -> int:
         elif action == "D" or action == "d":#Se déplacer sur la carte
             res, deplacement_reussi = move(gameState,gameState["ID_map"])
             if deplacement_reussi:
-                interface_fonctionne = False
+                interface_fonctionne = False    
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
             interface.interface(options_d_interface)
-        elif action=="g" or action=="G":
+        elif action == "G" or action == "g" and gameState["magie_débloquée"] == False:
+            personnages_non_joueurs.dialoguer_avec_PNJ("Garde avant magie", gameState)
+        elif action == "G" or action == "g" and gameState["magie_débloquée"]:
             personnages_non_joueurs.dialoguer_avec_PNJ("Garde", gameState)
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
