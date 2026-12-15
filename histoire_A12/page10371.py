@@ -9,10 +9,13 @@ def page10371(gameState: dict) -> int:
     res = -2
 
     os.system("cls") #permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface()
-    affichage_texte.afficher(["Vous êtes entrés dans la taverne."])
-    dialoguer_avec_PNJ("Tavernier",gameState)
+    affichage_texte.afficher(["Vous êtes entrés dans la Boulangerie. La boulangère vous regarde."])
     action : str = ""
+
+
+    options_d_interface = [interface.dic_interface("Sortir de la boulangerie (S)", "Blanc",35),interface.dic_interface("Parler avec la boulangère (P)","Orange",35),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
+
+    interface.interface(options_d_interface)#Afficher l'interface par défaut
 
 
     interface_fonctionne = True
@@ -27,10 +30,15 @@ def page10371(gameState: dict) -> int:
             if deplacement_reussi:
                 interface_fonctionne = False
         elif action == "B" or action == "b":
-            res  = nom_page_courante(gameState)[:-1]
+            res = nom_page_courante(gameState)[:-1]
             interface_fonctionne = False
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface(options_d_interface)#Afficher l'interface par défaut
+        elif action=="S" or action=="s":
+            res = 1037
+            interface_fonctionne = False
+        elif action=="P" or action=="p":
+            dialoguer_avec_PNJ("Boulangère",gameState)
         else:
             print("Appuyer sur une touche valable")
 

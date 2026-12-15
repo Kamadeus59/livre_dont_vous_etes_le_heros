@@ -1,4 +1,5 @@
 from OUTILS.affichage_texte import afficher
+from OUTILS import personnages_par_ia
 import time
 PNJ_dialogues : dict = {
     "Mia" : {
@@ -90,6 +91,25 @@ PNJ_dialogues : dict = {
                      ["...","6"]],
                 "6":["Il est dans le manoir au sud-ouest de la ville.", ["...","quit"]]
             },
+    "Mendiant":{
+        "nom":"Mendiant",
+        "introduction":["Une petite pièce pour un pauvre homme ?",
+                        ["Je n'ai pas d'argent","1"],
+                        ["Pourquoi es-tu ici ?","2"],
+                        ["Non","quit"]],
+        "1":["Alors assieds-toi à côté de moi, on va faire fortune ensemble.",
+             ["Très drôle","quit"],
+             ["Comment en es-tu arrivé là ?","2"]],
+        "2":["J'étais autrefois un chevalier au service du roi.",
+             ["Que s'est-il passé ?","3"],
+             ["Je ne te crois pas","4"]],
+        "3":["J'ai refusé d'exécuter un ordre. Certains ordres ne devraient jamais être donnés.",
+             ["Quel ordre ?","5"]],
+        "4":["Le roi non plus ne me croyait pas.",
+             ["...","quit"]],
+        "5":["Tu es bien curieux. Méfie-toi de cette qualité, elle pourrait te coûter la vie.",
+             ["...","quit"]]
+    },
 
 
     "Tavernier":{
@@ -168,8 +188,50 @@ PNJ_dialogues : dict = {
         ]
             
 
+    },
+
+    "Forgeron":{
+        "nom":"Forgeron",
+        "introduction":["Qu'est-ce que tu veux ? J'ai du travail moi.",
+                        ["Une épée","1"],
+                        ["Des renseignements","2"],
+                        ["Rien","quit"]],
+        "1":["Avec tes petits bras ? Tu ferais mieux de prendre une dague.",
+             ["Je suis plus fort que j'en ai l'air","3"],
+             ["Tu as peut-être raison","4"]],
+        "2":["Je travaille le fer, pas les ragots.",
+             ["Tu ne sais vraiment rien ?","5"],
+             ["D'accord","quit"]],
+        "3":["C'est ce que disait mon ancien apprenti. Il lui manque trois doigts maintenant.",
+             ["...","quit"]],
+        "4":["Au moins, tu n'es pas complètement idiot.",
+             ["Merci...","quit"]],
+        "5":["Les livraisons de fer n'arrivent plus depuis une semaine. Quelque chose rôde dans la forêt.",
+             ["Intéressant","quit"]]
+    },
+
+
+
+    "Vieille femme":{
+        "nom":"Vieille femme",
+        "introduction":["Approche, jeune voyageur. Je reconnais ce regard.",
+                        ["Quel regard ?","1"],
+                        ["Qui êtes-vous ?","2"],
+                        ["Je suis pressé","quit"]],
+        "1":["Celui des gens qui pensent pouvoir changer le monde.",
+             ["Et pourquoi pas ?","3"],
+             ["Vous vous trompez","4"]],
+        "2":["Une femme qui a vécu suffisamment longtemps pour savoir qu'elle ne sait rien.",
+             ["...","quit"]],
+        "3":["Commence donc par comprendre le monde avant de vouloir le changer.",
+             ["Comment faire ?","5"]],
+        "4":["Je l'espère pour toi.",
+             ["...","quit"]],
+        "5":["Écoute tes ennemis autant que tes amis. Les deux ont des raisons de te mentir.",
+             ["Je m'en souviendrai","quit"]]
     }
-}
+} | personnages_par_ia.get()
+
 
 """
 PNJ_dialogues contient les PNJ

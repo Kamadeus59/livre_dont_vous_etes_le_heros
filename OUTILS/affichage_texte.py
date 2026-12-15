@@ -1,7 +1,7 @@
 import time
 import msvcrt
 
-def afficher(texte: str, speed = 0.02) -> None:
+def afficher(texte: str, speed = 0.02,skippable = True) -> None:
     """
     Affiche le texte caractère par caractère.
     Une touche permet d'afficher directement tout le texte.
@@ -10,8 +10,9 @@ def afficher(texte: str, speed = 0.02) -> None:
     for phrase in texte:
         for mot in phrase.split():
             for caractere in mot:
-                if msvcrt.kbhit():
+                if msvcrt.kbhit() and skippable:
                     msvcrt.getch()
+                    
                     acceleration = True
                 print(caractere, end="", flush=True)
                 if not acceleration:
