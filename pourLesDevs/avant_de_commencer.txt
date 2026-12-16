@@ -1,0 +1,9 @@
+Avant de commencer :
+
+Notre jeu est un monde ouvert
+On peut se déplacer dans toutes les directions
+
+Si on ne sait pas quoi faire :
+    - appuyer sur entrée
+    - se diriger vers un village (orange sur la map)
+    - demander de l'aide à un PNJ

@@ -1,0 +1,26 @@
+Nommage des pages :
+
+    map de 12 par 12 pages
+    12*12 = 144 pages
+
+    page 1 ; page 2 ; page 3 ; page 4 ; page 5 ; page ; page 6 ; page 7 ; page 8 ; page 9 ; page 10 ; page 11 ; page 12
+    page 13 ; page 14 ; page 15 ; page 16 ; page 17 .....
+    et ainsi de suite.
+
+    Pour normaliser la longueur des noms de page :
+    On n'écrit pas 3 mais 003
+    pour être de la même longueur que la page 100
+
+    Or 003 n'est pas un entier
+    Donc on a ajouté un 1 devant chaque page, pour que ça devienne un entier.
+
+    exemple : page1003.py
+
+    pour faire une sous page on ajoute 1 (exemple : on rentre dans la taverne)
+    On est dans la page 1122
+    on sélectionne "entrer dans la taverne"
+    on arrive dans la page11221.py
+
+    Pour changer de page :
+    Nous modifions gameState["position"] (x,y)
+    et gameState["page_ID"]
