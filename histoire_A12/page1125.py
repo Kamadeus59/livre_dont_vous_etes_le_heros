@@ -5,12 +5,14 @@ def page1125(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["Vous êtes dans une plaine. Un orc vous observe."] #Description du lieu
+    options_d_interface = [interface.dic_interface("Combattre le goblin (P)", "Rouge", 35), interface.dic_interface("Observer les alentours (o)", "Vert", 35),*interface.interface_de_base()]
 
     narrateur(gameState, description) #Afficher la narration
+    interface.interface(options_d_interface)#Afficher l'interface par défaut
+
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -26,7 +28,9 @@ def page1125(gameState: dict) -> int:
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface(options_d_interface)#Afficher l'interface par défaut
+        elif action=="P" or action=="p":
+            combat.combat(gameState, "orc")
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

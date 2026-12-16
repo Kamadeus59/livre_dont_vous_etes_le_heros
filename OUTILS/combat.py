@@ -51,7 +51,12 @@ def biblio_monstre(numéro : int): #généré par IA
 
 def biblio_armes(armes):
     dic_d_armes = {
-        'épée en bois': ["1", "difficile"]
+        'épée en bois': ["1", "difficile"],
+        'épée en fer': ["2", "moyen"],
+        'gourdin': ["1", "facile"],
+        'trident':["3","moyen"],
+        'hache': ["3", "difficile"],
+        'hache des dieux':['5','difficile']
     }
     return dic_d_armes[armes]
 
