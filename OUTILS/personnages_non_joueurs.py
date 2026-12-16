@@ -133,13 +133,13 @@ PNJ_dialogues : dict = {
             ["Vous auriez une chambre pour moi ?", "5"]
         ],
         "5":["Tiens je te donne les clés de la 3, je te l'offre, t'as bien l'air d'avoir b'soin de ça.",
-            ["Oh ! merci beaucoup", "nuit"]
+            ["Oh ! merci beaucoup", "8"]
         ],
         "6":["Ouhlaaa, peu pour moi ces histoires glauque. Bon vu que t'as l'air pas très bien je veux bien te loger.",
             ["C'est vrai ?", "5"]
         ],
         "7":["Si t'as rien pour payer, je te laisse partir de là ptit gars" ,
-            ["...","7"]
+            ["...","quit"]
         ],
         "8" :  ["Alors la nuit était bonne ?", 
                 ["Oui merci beaucoup", "9"]

@@ -27,7 +27,7 @@ def ouvrir_map(gameState):
     '''
     Permet d'afficher la map dans le cmd
     '''
-    map.afficher_map(gameState)
+    map.afficher_map_legend(gameState)
 
 def ouvrir_inventaire(gameState):
     '''
