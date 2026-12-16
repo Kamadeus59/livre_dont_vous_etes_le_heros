@@ -170,7 +170,7 @@ def combat(gameState : dict, monstre : str) -> bool:
 
     # FIN DU COMBAT
     if vie_monstre <= 0:
-        affichage_texte.afficher[f"Le {monstre} est mort !"]
+        affichage_texte.afficher([f"Le {monstre} est mort !"])
         gameState["vie"] = 10
         return True
 

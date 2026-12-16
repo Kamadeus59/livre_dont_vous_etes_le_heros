@@ -160,7 +160,7 @@ PNJ_dialogues : dict = {
         "2":["... Après tout j'ai du temps devant moi, mais vite fait alors",
              ["Vraiment ? Merci beaucoup !","3"]
              ],
-        "3":["C'est super simple : tu dis les formules magiques et c'est bon",
+        "3":["C'est super simple : tu n'as qu'a épeller les formules magiques en un temps donné",
              ["C'est ... Juste ça ?","4"]
              ],
         "4":["Oui, allez laisse moi tranquille maintenant",
