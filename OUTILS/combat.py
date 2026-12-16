@@ -107,7 +107,7 @@ def combat(gameState : dict, monstre : str) -> bool:
         if choix == "1":
             arme_actuel = int(biblio_armes(gameState["inventaire"][0])[0])
             difficulté_arme = biblio_armes(gameState["inventaire"][0])[1]
-            if degats_monstre > 8:
+            if degats_monstre > 8 or monstre == "roi des dragons" or monstre == "roi des dragons énervé":
                 difficulté_arme = "difficile"
             resultat = combat_epee.combat(gameState, difficulté_arme)
             if resultat == 1:
@@ -118,9 +118,11 @@ def combat(gameState : dict, monstre : str) -> bool:
 
         # ATTAQUE MAGIQUE
         elif choix == "2":
-            if degats_monstre > 8:
+            if degats_monstre > 8 or monstre == "roi des dragons" or monstre == "roi des dragons énervé":
                 print("Vous disposer de 15 secondes pour écrire la formule. Bonne chance.")
                 resultat = combat_litteraire.combat(16, 8)
+                longueur = 25
+                temps = 15
             else:
                 longueur = random.randint(3, 15)
                 print("")
@@ -204,7 +206,7 @@ def combat(gameState : dict, monstre : str) -> bool:
     # FIN DU COMBAT
     if vie_monstre <= 0:
         if monstre != "roi des dragons":
-            affichage_texte.afficher(["Vous avez gagner !"])
+            affichage_texte.afficher(["Vous avez gagné !"])
         gameState["vie"] = gameState["vie_maximum"]
         res = "victoire"
 

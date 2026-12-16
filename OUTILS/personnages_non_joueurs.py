@@ -347,7 +347,7 @@ def dialoguer_avec_PNJ(nom:str,gameState):
         #récupérer le choix de l'utilisateur
         Choix_de_l_utilisateur : str = input(">>>")
 
-        if un_seul_choix and Choix_de_l_utilisateur=="":
+        if un_seul_choix:
             Choix_de_l_utilisateur = "1"    #on ne peux choisir que le 1
         else: #vérification que le choix est valide
             while (not Choix_de_l_utilisateur.isdigit() or not (Choix_de_l_utilisateur in choix_possibles)) and (not Choix_de_l_utilisateur=="q" or Choix_de_l_utilisateur=="Q"):

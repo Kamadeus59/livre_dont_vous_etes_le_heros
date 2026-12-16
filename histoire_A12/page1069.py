@@ -32,7 +32,7 @@ def page1069(gameState: dict) -> int:
             interface.interface(options_d_interface)#Afficher l'interface par défaut
         elif action=="R" or action=="r": #combattre le boss final
             affichage_texte.afficher(["Êtes vous sûr de vouloir combattre le roi des dragons ?"])
-            if input("tapez 'oui' pour valider")=="oui":
+            if input("tapez 'oui' pour valider : ")=="oui":
                 res = 1066
                 interface_fonctionne = False
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide

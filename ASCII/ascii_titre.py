@@ -1,5 +1,5 @@
 import time
-def titre():
+def titre(end:bool=False):
     TextList = [
     r'''$$$$$$$$\ $$\   $$\ $$$$$$$$\       $$\       $$$$$$$$\  $$$$$$\  $$$$$$$$\ $$\   $$\ $$$$$$$\  '''  ,
     r'''\__$$  __|$$ |  $$ |$$  _____|      $$ |      $$  _____|$$  __$$\ $$  _____|$$$\  $$ |$$  __$$\ '''  ,
@@ -21,17 +21,45 @@ def titre():
     r''' $$$$$$  |$$ |            $$ |      $$ |  $$ |$$$$$$$$\ $$$$$$$$\ $$$$$$$  |$$$$$$\ $$ |  $$ |  '''  ,
     r''' \______/ \__|            \__|      \__|  \__|\________|\________|\_______/ \______|\__|  \__|  '''  ,
     ]
+    TextListCredits = [
+        r"""""",
+        r"""""",
+        r"""""",
+        r"""Développeurs :""",
+        r"""""",
+        r"""""",
+        r"""                Eloi""",
+        r"""""",
+        r"""                et""",
+        r"""""",
+        r"""                Benjamin""",
+        r"""""",
+        r"""""",
+        r"""""",
+        r"""""",
+        r"""""",
+        r"""""",
+        r"""""",
+        r"""""",
+        r"""""",
+        r"""""",
+    ]
     for _ in range(30):
         print()
         time.sleep(0.05)
+    if end:
+        for text in TextListCredits:
+            print(text)
+            time.sleep(0.3)
+
     
     for text in TextList:
         print(text)
         time.sleep(0.15)
-    
-    timeToWait = 0.1
-    for _ in range(30):
-        print()
-        time.sleep(timeToWait)
-        timeToWait *= 0.9
+    if not end:
+        timeToWait = 0.1
+        for _ in range(30):
+            print()
+            time.sleep(timeToWait)
+            timeToWait *= 0.9
       

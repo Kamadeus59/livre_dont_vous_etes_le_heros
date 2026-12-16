@@ -3,6 +3,12 @@ from OUTILS.importation import * #Import toutes nos dépendances en une ligne. (
 from time import sleep
 def page1066(gameState: dict) -> int:
     res : int = -2 #Valeur par défaut de res
+    affichage_texte.afficher(["Vous vous enfoncez dans le tunnel..."])
+    sleep(1)
+    affichage_texte.afficher(["Vous arrivez de l'autre côté du tunnel..."])
+    sleep(1)
+    ascii_dragon.ascii_dragon()
+    sleep(1)
     affichage_texte.afficher(["Vous êtes face au roi des dragons."])
     resultat:str = combat.combat(gameState, "roi des dragons")
 
@@ -18,9 +24,11 @@ def page1066(gameState: dict) -> int:
         res=-1
     elif resultat == "victoire":
         affichage_texte.afficher(["Vous avez vaincu le roi des dragons !"])
+        sleep(3)
+        affichage_texte.afficher(["Euuuuh..."])
+        sleep(3)
+        affichage_texte.afficher(["Il se relève..."])
         sleep(2)
-        affichage_texte.afficher(["Euuuh il se relève..."])
-        sleep(1)
         affichage_texte.afficher(["Et il est très énervé !"])
         sleep(1)
         affichage_texte.afficher(["Il inflige désormais deux fois plus de dégats !"])
@@ -38,6 +46,11 @@ def page1066(gameState: dict) -> int:
             res=-1
         elif resultat2 == "victoire":
             affichage_texte.afficher(["Vous avez vaincu le roi des dragons !"])
+            sleep(3)
+            affichage_texte.afficher([f"Vous avez libéré la vallée de Freldia, et tous ses habitants vous remercient pour votre courage et votre bravour {gameState["nom"]}!"])
+            ascii_titre.titre(end=True)
+            print()
+            print()
             res = 0
     return res
     """res = -2 #Valeur par défaut de res

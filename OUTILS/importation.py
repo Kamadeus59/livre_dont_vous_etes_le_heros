@@ -5,6 +5,7 @@ from ASCII import ascii_interface
 from ASCII import ascii_map
 from ASCII import ascii_titre
 from ASCII import ascii_deplacement
+from ASCII import ascii_dragon
 
 # OUTILS
 from OUTILS import combat
