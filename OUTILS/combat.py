@@ -51,7 +51,12 @@ def biblio_monstre(numéro : int): #généré par IA
 
 def biblio_armes(armes):
     dic_d_armes = {
-        'épée en bois': ["1", "difficile"]
+        'épée en bois': ["1", "difficile"],
+        'épée en fer': ["2", "moyen"],
+        'gourdin': ["1", "facile"],
+        'trident':["3","moyen"],
+        'hache': ["3", "difficile"],
+        'hache des dieux':['5','difficile']
     }
     return dic_d_armes[armes]
 
@@ -126,6 +131,7 @@ def combat(gameState : dict, monstre : str) -> bool:
             affichage_texte.afficher(["Vous fuyez ..."])
             fuite = True
             resultat = 0
+            res = "fuite"
 
         # CHOIX INVALIDE
         else:
@@ -173,9 +179,9 @@ def combat(gameState : dict, monstre : str) -> bool:
     if vie_monstre <= 0:
         affichage_texte.afficher([f"Le {monstre} est mort !"])
         gameState["vie"] = gameState["vie_maximum"]
-        return True
+        res = "victoire"
 
     elif gameState["vie"] <= 0:
         print("Vous êtes mort ...")
-        return False
-     
+        res = -1
+    return res

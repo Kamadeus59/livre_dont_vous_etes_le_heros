@@ -7,8 +7,14 @@ def page1086(gameState: dict) -> int:
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = ["Vous voyez une épée brillante au fond de la rivière."] #Description du lieu
-    options_d_interface = [interface.dic_interface(f"Jeter votre {gameState["inventaire"][0]} et ramasser l'épée en fer (R)", "Vert",100),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
+    if gameState["inventaire"][0]!="épée en fer":
+        description = ["Vous voyez une épée brillante au fond de la rivière."] #Description du lieu
+        options_d_interface = [interface.dic_interface(f"Jeter votre {gameState["inventaire"][0]} et ramasser l'épée en fer (R)", "Vert",100),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
+
+    else:
+        description = []
+        options_d_interface = [*interface.interface_de_base()]
+
 
     narrateur(gameState, description) #Afficher la narration
     interface.interface(options_d_interface)#Afficher l'interface par défaut
@@ -32,6 +38,8 @@ def page1086(gameState: dict) -> int:
         elif action=="R" or action=="r":
             gameState["inventaire"][0] = "épée en fer"
             print("vous avez ramassé l'épée en fer !")
+            description = []
+            options_d_interface = [*interface.interface_de_base()]
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     
