@@ -1,5 +1,6 @@
 from OUTILS import affichage_texte
 from ASCII import ascii_map 
+from OUTILS.importation import *
 
 
 def afficher_map(gameState : dict) -> dict:
@@ -15,7 +16,7 @@ def afficher_map_legend(gameState: dict):
     '''
     Affiche la map du jeu avec sa légende.
     '''
-    ascii_map.legende_map()
+    ascii_map.ascii_map(gameState["position"])
 
 def move(gameState : dict ,originalTile) -> list:
     map_de_biomes : list = [
@@ -41,8 +42,7 @@ def move(gameState : dict ,originalTile) -> list:
     validAnswer : bool = False
     Xdeplacement : int = 0
     Ydeplacement : int = 0
-    print("Nord : N   Sud : S")
-    print("Ouest : O    Est : E")
+    ascii_deplacement.afficher_directions()
     while not validAnswer:
         
         direction :str = input("Par où allez vous ?")
