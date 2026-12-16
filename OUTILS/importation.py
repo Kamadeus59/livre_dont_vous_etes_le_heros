@@ -4,6 +4,7 @@ from ASCII import ascii_gameover
 from ASCII import ascii_interface
 from ASCII import ascii_map
 from ASCII import ascii_titre
+from ASCII import ascii_deplacement
 
 # OUTILS
 from OUTILS import combat

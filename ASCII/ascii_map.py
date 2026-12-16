@@ -47,29 +47,11 @@ def couleurs():
     return dictionnaire_couleur
 
 
-def legende_map():
+def legende_map(carte):
     '''
     Affiche une carte représentant les différents types de terrains
     ainsi qu'une légende associant chaque couleur à sa signification.
     '''
-
-    # Création d'une carte composée de nombres correspondant aux terrains.
-    carte = [
-        [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12],
-        [12, 2, 2, 2, 9, 9, 11, 11, 9, 9, 3, 3, 3, 12],
-        [12, 2, 2, 2, 9, 9, 11, 11, 9, 9, 3, 3, 3, 12],
-        [12, 6, 6, 2, 9, 9, 9, 9, 9, 3, 3, 3, 3, 12],
-        [12, 6, 6, 2, 2, 9, 9, 9, 6, 6, 3, 3, 3, 12],
-        [12, 6, 2, 2, 2, 10, 10, 10, 6, 6, 6, 3, 3, 12],
-        [12, 2, 2, 2, 10, 5, 5, 5, 10, 6, 6, 3, 3, 12],
-        [12, 2, 7, 7, 10, 5, 5, 5, 10, 4, 4, 4, 4, 12],
-        [12, 7, 7, 3, 3, 10, 10, 10, 4, 4, 4, 4, 4, 12],
-        [12, 3, 3, 3, 3, 3, 7, 7, 4, 4, 4, 4, 1, 12],
-        [12, 6, 6, 3, 3, 5, 5, 5, 4, 4, 4, 1, 1, 12],
-        [12, 6, 8, 6, 3, 3, 7, 4, 4, 4, 1, 1, 1, 12],
-        [12, 6, 6, 6, 3, 7, 7, 4, 4, 4, 4, 1, 1, 12],
-        [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
-    ]
 
     # Liste des descriptions associées aux différentes couleurs.
     legende = [
@@ -87,6 +69,7 @@ def legende_map():
     ]
 
     print()
+    
 
     # Parcourt les lignes de la carte sans afficher les bordures extérieures.
     for i in range(1, len(carte)-1):
@@ -112,25 +95,6 @@ def legende_map():
 
     print()
     print()
-
-
-def afficher_map(carte):
-    '''
-    Affiche la carte du jeu dans le terminal.
-
-    Parcourt chaque ligne et chaque case de la carte afin de
-    représenter les différents terrains avec leurs couleurs ANSI.
-    '''
-
-    # Parcourt toutes les lignes de la carte.
-    for ligne in carte:
-
-        # Parcourt chaque case de la ligne et affiche sa couleur.
-        for case in ligne:
-            print(couleurs().get(case, "  "), end="")
-
-        # Passe à la ligne suivante après avoir affiché toute la ligne.
-        print()
 
 
 def ascii_map(position) -> None:
@@ -177,7 +141,7 @@ def ascii_map(position) -> None:
 
         # Affiche la carte complète en couleurs.
         print()
-        afficher_map(carte)
+        legende_map(carte)
         print()
 
     else:
