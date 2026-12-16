@@ -99,36 +99,40 @@ def narrateur(gameState, description):
             [12, 6, 6, 6, 3, 7, 7, 4, 4, 4, 4, 1, 1, 12],
             [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
         ]
-    noms_de_biomes_sortant :dict= {
+    noms_de_biomes_entrant :dict= {
         2 : "une forêt",
         9 : "une région glaciale avec de la neige partout partout",
         11: "un lac gelé. Vous manquez de vous tauler",
         3: "une plaine",
         6 : "une ville",
         4 : "un désert",
-        1 : "un lac de lave mais tu meurt pas parce quon la pas codé",
+        1 : "une région volcanique dangereuse !",
         5 : "un pont ou un cratère",
         7 : "une rivière",
 
     }
-    noms_de_biomes_entrant :dict= {
+    noms_de_biomes_sortant :dict= {
         2 : "la forêt",
         9 : "la région glaciale avec de la neige partout partout",
         11: "le lac gelé. Vous manquez de vous tauler",
         3: "la plaine",
         6 : "la ville",
         4 : "le désert",
-        1 : "le lac de lave mais tu meurt pas parce quon la pas codé",
+        1 : "la région volcanique dangereuse",
         5 : "le pont ou le cratère",
         7 : "la rivière"
     }
 
-    ancien_biome :str = noms_de_biomes_entrant[map_de_biomes[gameState["ancienne position"][1]][gameState["ancienne position"][0]]]
-    nouveau_biome :str= noms_de_biomes_sortant[map_de_biomes[gameState["position"][1]][gameState["position"][0]]]
-
+    ancien_biome :str = noms_de_biomes_sortant[map_de_biomes[gameState["ancienne position"][1]][gameState["ancienne position"][0]]]
+    nouveau_biome :str= noms_de_biomes_entrant[map_de_biomes[gameState["position"][1]][gameState["position"][0]]]
+    
     if map_de_biomes[gameState["ancienne position"][1]][gameState["ancienne position"][0]] != map_de_biomes[gameState["position"][1]][gameState["position"][0]]:
-        print(f"Vous quittez {ancien_biome} et arrivez dans {nouveau_biome}")
-        
+        affichage_texte.afficher([f"Vous quittez {ancien_biome} et arrivez dans {nouveau_biome}"])
+    if nouveau_biome=="une région volcanique dangereuse !":
+        gameState["vie"]-=1
+        affichage_texte.afficher([f"Vous perdez un point de vie !",f"il vous reste {gameState["vie"]} points de vie","revenez en lieu sur !"])
+        if gameState["vie"]<=0:
+            gameState["mort"]=True
     #affichage de la narration spécifique
     X : int = gameState["position"][0]
     Y : int = gameState["position"][1]

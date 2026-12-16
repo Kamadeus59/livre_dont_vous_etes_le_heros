@@ -131,6 +131,7 @@ def combat(gameState : dict, monstre : str) -> bool:
             affichage_texte.afficher(["Vous fuyez ..."])
             fuite = True
             resultat = 0
+            res = "fuite"
 
         # CHOIX INVALIDE
         else:
@@ -177,9 +178,9 @@ def combat(gameState : dict, monstre : str) -> bool:
     if vie_monstre <= 0:
         affichage_texte.afficher([f"Le {monstre} est mort !"])
         gameState["vie"] = 10
-        return True
+        res = "victoire"
 
     elif gameState["vie"] <= 0:
         print("Vous êtes mort ...")
-        return False
-     
+        res = -1
+    return res

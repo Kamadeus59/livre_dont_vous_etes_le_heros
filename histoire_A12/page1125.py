@@ -8,7 +8,7 @@ def page1125(gameState: dict) -> int:
     
     action : str = "" #Initialiser le choix de l'utilisateur
     description = ["Vous êtes dans une plaine. Un orc vous observe."] #Description du lieu
-    options_d_interface = [interface.dic_interface("Combattre le goblin (P)", "Rouge", 35), interface.dic_interface("Observer les alentours (o)", "Vert", 35),*interface.interface_de_base()]
+    options_d_interface = [interface.dic_interface("Combattre l'orc (C)", "Rouge", 35), interface.dic_interface("Observer les alentours (o)", "Vert", 35),*interface.interface_de_base()]
 
     narrateur(gameState, description) #Afficher la narration
     interface.interface(options_d_interface)#Afficher l'interface par défaut
@@ -29,8 +29,14 @@ def page1125(gameState: dict) -> int:
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
             interface.interface(options_d_interface)#Afficher l'interface par défaut
-        elif action=="P" or action=="p":
-            combat.combat(gameState, "orc")
+        elif action=="C" or action=="c":
+            res = combat.combat(gameState, "orc")
+            if res == -1:
+                interface_fonctionne = False
+            if res =="victoire":
+                options_d_interface = [interface.dic_interface("Observer les alentours (o)", "Vert", 35),*interface.interface_de_base()]
+                description = [] #Description du lieu
+
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

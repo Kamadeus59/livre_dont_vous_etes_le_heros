@@ -8,11 +8,14 @@ def page1144(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = []
 
     narrateur(gameState, description) #Afficher la narration
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
+    if gameState["mort"]:
+        res = -1
+        interface_fonctionne=False
     while interface_fonctionne:
         action = str(input(strings.Input()))    #Récupérer le choix du joueur
         if action == "I" or action == "i":          #Afficher l'inventaire

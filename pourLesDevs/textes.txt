@@ -2,7 +2,7 @@ interface.dic_interface("Observer les alentours (o)", "Vert",35)
 
 options_d_interface = [interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
 
-option = [interface.interface_de_base()]
+options_d_interface = [*interface.interface_de_base()]
 
 interface.interface(options_d_interface)#Afficher l'interface par défaut
 
