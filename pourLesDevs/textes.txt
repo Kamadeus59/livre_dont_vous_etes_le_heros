@@ -7,11 +7,28 @@ options_d_interface = [*interface.interface_de_base()]
 interface.interface(options_d_interface)#Afficher l'interface par défaut
 
 
+interface.dic_interface("Rentrer dans le tunnel et combattre le roi des dragons (R)","Rouge",100)
+
 village :
 mendiant ; rien
 boulangerie ; forgeron
 vieille dame
 
+ville finale :
+aventurier ; rien ; _____
+rien ; rien ; maison master sword
+_____; rien ; aventurier
+
+
+
+
+- boss final (Eloi)
+- dernière ville (Eloi)
+- faire graphe (ben)
+- typer variables ( a verif)
+- zone désert *
+- zone neige *
+- zone foret *
 
 
 

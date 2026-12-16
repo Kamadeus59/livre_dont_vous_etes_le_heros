@@ -8,9 +8,12 @@ def page1070(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description : str = ["Vous êtes au sud est de la ville abandonnée.","Un grand tunnel sombre apparait devant vous, et semble mener à l'intérieur du cratère.", "Autour de vous : ","Un aventurier en train de fouiller les ruines."] #Description du lieu
+    options_d_interface = [interface.dic_interface("Rentrer dans le tunnel et combattre le roi des dragons (R)","Rouge",100),interface.dic_interface("Parler avec l'aventurier (P)", "Orange",35),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
 
     narrateur(gameState, description) #Afficher la narration
+    interface.interface(options_d_interface)#Afficher l'interface par défaut
+
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -26,7 +29,14 @@ def page1070(gameState: dict) -> int:
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface(options_d_interface)#Afficher l'interface par défaut
+        elif action=="P" or action=="p":
+            personnages_non_joueurs.dialoguer_avec_PNJ("Aventurier",gameState)
+        elif action=="R" or action=="r": #combattre le boss final
+            affichage_texte.afficher(["Êtes vous sûr de vouloir combattre le roi des dragons ?"])
+            if input("tapez 'oui' pour valider")=="oui":
+                res = 1066
+                interface_fonctionne = False
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

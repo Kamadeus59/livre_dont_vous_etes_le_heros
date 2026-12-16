@@ -8,7 +8,10 @@ def page1056(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["Vous êtes au nord de la ville abandonnée.","Un grand tunnel sombre apparait devant vous, et semble mener à l'intérieur du cratère."] #Description du lieu
+    options_d_interface = [interface.dic_interface("Rentrer dans le tunnel et combattre le roi des dragons (R)","Rouge",100),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
+
+    interface.interface(options_d_interface)#Afficher l'interface par défaut
 
     narrateur(gameState, description) #Afficher la narration
 
@@ -26,7 +29,13 @@ def page1056(gameState: dict) -> int:
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface(options_d_interface)#Afficher l'interface par défaut
+        elif action=="R" or action=="r": #combattre le boss final
+            affichage_texte.afficher(["Êtes vous sûr de vouloir combattre le roi des dragons ?"])
+            if input("tapez 'oui' pour valider")=="oui":
+                res = 1066
+                gameState["position"] = (6, 6)
+                interface_fonctionne = False
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

@@ -8,9 +8,13 @@ def page1017(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    arme : str = "la hache"
+    infos_arme = combat.biblio_armes(arme)
+    description = ["Autour de vous :","Des arbres enneigés, un grand ciel bleu.","Vous voyez une hache abandonnée dans la neige.",f"dégats : {combat.biblio_armes(arme)[0]}",f"difficulté : {combat.biblio_armes(arme)[1]}"] #Description du lieu
+    options_d_interface = [interface.dic_interface(f"Ramasser {arme} et jeter {gameState['inventaire'][0]} (R)", "Bleu", 100),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
 
     narrateur(gameState, description) #Afficher la narration
+    interface.interface(options_d_interface)#Afficher l'interface par défaut
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -26,7 +30,10 @@ def page1017(gameState: dict) -> int:
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface(options_d_interface)#Afficher l'interface par défaut
+        elif action=="R" or action=="r":
+            gameState["inventaire"][0] = arme
+            affichage_texte.afficher([f"Vous avez ramassé {arme}"])
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

@@ -45,18 +45,21 @@ def biblio_monstre(numéro : int): #généré par IA
         "démon": {"vie": 12, "damage": 9},
         "hydre": {"vie": 14, "damage": 10},
         "dragon ancien": {"vie": 18, "damage": 13},
-        "seigneur démoniaque": {"vie": 20, "damage": 15}
+        "seigneur démoniaque": {"vie": 20, "damage": 15},
+        "roi des dragons": {"vie": 25, "damage": 10},
+        "roi des dragons énervé": {"vie": 25, "damage": 15}
     }
     return dic_monstre[numéro]
 
 def biblio_armes(armes):
     dic_d_armes = {
-        'épée en bois': ["1", "difficile"],
-        'épée en fer': ["2", "moyen"],
-        'gourdin': ["1", "facile"],
-        'trident':["3","moyen"],
-        'hache': ["3", "difficile"],
-        'hache des dieux':['5','difficile']
+        "l'épée en bois": ["1", "difficile"],
+        "l'épée en fer": ["2", "moyen"],
+        "le gourdin": ["1", "facile"],
+        "le trident": ["3", "moyen"],
+        "la hache": ["3", "difficile"],
+        "la hache des dieux": ["5", "difficile"],
+        "la master sword" : ["5","facile"]
     }
     return dic_d_armes[armes]
 
@@ -176,7 +179,8 @@ def combat(gameState : dict, monstre : str) -> bool:
 
     # FIN DU COMBAT
     if vie_monstre <= 0:
-        affichage_texte.afficher([f"Le {monstre} est mort !"])
+        if monstre != "roi des dragons":
+            affichage_texte.afficher([f"Le {monstre} est mort !"])
         gameState["vie"] = 10
         res = "victoire"
 

@@ -3,14 +3,33 @@ from OUTILS.importation import * #Import toutes nos dépendances en une ligne. (
 
 def page1066(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
+    affichage_texte.afficher(["Vous êtes face au roi des dragons."])
+    res = combat.combat(gameState, "roi des dragons")
+    if res == "victoire":
+        affichage_texte.afficher(["Vous avez vaincu le roi des dragons !"])
+    if res == "fuite":
+        affichage_texte.afficher(["Vous avez fui le combat contre le roi des dragons."])
+        res = 1056
+        gameState["position"] = (8, 5)
+        gameState["ID_map"] = 1056
+        gameState["vie"] = 10
+    if res == -1:
+        affichage_texte.afficher("Vous avez perdu contre le roi des dragons")
+    return res
+    """res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
     interface.interface() #Afficher l'interface par défaut
+    #téléportation dans le cratère avec le dragon.
+    gameState["ID_map"] = 1066
+    gameState["position"] = (6, 6)
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = ["Vous êtes face au roi des dragons."] #Description du lieu
+
 
     narrateur(gameState, description) #Afficher la narration
+
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -30,4 +49,4 @@ def page1066(gameState: dict) -> int:
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     
-    return res
+    return res"""

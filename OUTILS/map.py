@@ -114,7 +114,7 @@ def narrateur(gameState, description):
     noms_de_biomes_sortant :dict= {
         2 : "la forêt",
         9 : "la région glaciale avec de la neige partout partout",
-        11: "le lac gelé. Vous manquez de vous tauler",
+        11: "le lac gelé.",
         3: "la plaine",
         6 : "la ville",
         4 : "le désert",

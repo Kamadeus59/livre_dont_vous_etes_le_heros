@@ -7,8 +7,8 @@ def page1044(gameState: dict) -> int:
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = ["Vous êtes à l'ouest de la ville.","Un aventurier est en train de refaire ses lacets."] #Description du lieu
-    options_d_interface = [interface.dic_interface("Parler avec l'aventurier (P)", "Vert",35),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
+    description = ["Vous êtes au nord-ouest de la ville abandonnée.","Un aventurier est en train de refaire ses lacets.","Un grand tunnel sombre apparait devant vous, et semble mener à l'intérieur du cratère."] #Description du lieu
+    options_d_interface = [interface.dic_interface("Rentrer dans le tunnel et combattre le roi des dragons (R)","Rouge",100),interface.dic_interface("Parler avec l'aventurier (P)", "Vert",35),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
 
     narrateur(gameState, description) #Afficher la narration
     interface.interface(options_d_interface)
@@ -30,6 +30,11 @@ def page1044(gameState: dict) -> int:
             interface.interface(options_d_interface)
         elif action=="P" or action=="p":
             personnages_non_joueurs.dialoguer_avec_PNJ("Aventurier",gameState)
+        elif action=="R" or action=="r": #combattre le boss final
+            affichage_texte.afficher(["Êtes vous sûr de vouloir combattre le roi des dragons ?"])
+            if input("tapez 'oui' pour valider")=="oui":
+                res = 1066
+                interface_fonctionne = False
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

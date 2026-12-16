@@ -9,7 +9,7 @@ def page1097(gameState: dict) -> int:
     
     action : str = "" #Initialiser le choix de l'utilisateur
     description = [
-        "Vous arrivez dans une plaine caché.",
+        "Vous arrivez dans une plaine cachée.",
         "Vous voyez les murs du village d'où vous venez, un sentiment de peur s'empare de vous.",
         "Etait-ce réellement un bon choix de partir ? De risquer sa vie ?",
         ""
