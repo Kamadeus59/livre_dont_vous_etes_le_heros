@@ -257,8 +257,53 @@ PNJ_dialogues : dict = {
              ["d'accord !","10"]],
         "10":["Eh bien, je te souhaite bonne chance, et que tu accomplisses ton destin !",
               ["Compte sur moi !","quit"]]
+    },
+    "Akali":{
+        "nom" : "Akali",
+        "introduction" : ["Tu comptes vraiment traverser ce pont ?",
+                          ["Evidemment qu'est ce que tu crois ?", "1"]
+                          ],
+        "1" : ["Tu me fais rire, comme si t'en avais les capacités.", 
+               ["Je les ai, si il faut te le prouver ça sera avec plaisir", "2"]
+               ],
+        "2" : ["Ca me va ! Montre moi ce que tu vaux.", 
+               ["Viens donc gouter à ma magie", "3"]
+               ],
+        "3" : ["La magie c'est bien, l'acier c'est mieux.",
+               ["Ne t'inquiète pas pour moi, j'ai aussi de ça en stock.", "quit"]
+        ]
+    },
+    "Cassiopeia" :{
+        "nom" : "Cassiopeia",
+        "introduction" : ["Oh ! Un voyageur. Que nous vaut le plaisir de votre visite ?",
+                          ["Vous êtes ... Moitié serpent, Moitié femme ?", "1"],
+                          ["Je part à l'aventure voyez vous, pret à combattre tout type de monstre", "2"]],
+        "1" : ["Et oui, voyez vous, je me suis fait trahir par ma propre soeur. Cette malédiction en est la conséquence.",
+               ["Je vous plains, je ne saurais comment faire à votre place.", "3"]],
+        "2" : ["Et bien ! J'espère que vous ne m'en prenez pas pour un malgré mon apparence...",
+               ["C'est vrai qu'elle dénote mais vous avez l'air amical.", "4"]],
+        "3" : ["On s'y habitue... Où allez vous ?", 
+               ["Vers la ville du nord est, c'est là où se trouve ma quête.", "5"],
+               ["Là où le destin me mêne, mais surement vers le nord est.", "5"]],
+        "4" : ["Vous êtes fort sympathique mon brave.",
+               ["Il faut bien se faire des compagnons sur la route plutot que toujours des ennemis.", "5"]],
+        "5" : ["Face à tant de gentillesse je peux me résoudre qu'à vous donnez un conseil.",
+               ["Quoi donc ?", "6"]],
+        "6" : ["Il parait que dans l'une des maison de la ville la plus proche résidait le maitre forgeron. Il aurait laisser dans sa maison une épée d'une extrême rareté. Il parait qu'elle est la mieux forger au monde.",
+               ["Merci pour ce conseil, je tacherai dans mon souvenir lors de mon périple.", "quit"],
+               ["J'espere que c'est vrai, j'ai hate de voir cette épée. Merci beaucoup.", "quit"]]
+               
+    },
+    "Smolder" : {
+        "nom" : "Smolder",
+        "introduction" : ["Mamaaaaaaaaaaan ! C'est pas du jeu ! Je devais gagner d'abord !", 
+                            ["On ne défi jamais le maitre ...", "1"],
+                            ["Avec un peu d'entrainement tu sais on peut tout accomplir", "1"]              
+            ],
+        "1" : ["Un jour, je serais le plus grand de tout les dragons !",
+               ["Mais oui j'y crois ...", "quit"]
+               ]
     }
-
 } | personnages_par_ia.get()
 
 

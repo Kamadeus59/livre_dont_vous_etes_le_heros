@@ -5,10 +5,12 @@ def page1083(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
+    interface.interface([interface.dic_interface("Avancez vers les slimes (S)", "Bleu clair", 100), *interface.interface_de_base()])
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = [
+        "Vous voyez un groupe de slime au loin, des slimes du désert."
+    ] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
 
@@ -25,6 +27,10 @@ def page1083(gameState: dict) -> int:
                 interface_fonctionne = False
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
+        elif action == "S" or action =="s":
+            affichage_texte.afficher(["Ils sont tous mignons ! Ils ne vous veulent aucun mal.",
+                                      "Vous récupérez un échantillon d'eux qu'un d'entre à laisser échaper"])
+            gameState["inventaire"].append("Slime")
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
             interface.interface()
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide

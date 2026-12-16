@@ -42,10 +42,10 @@ def page1097(gameState: dict) -> int:
             ]
             affichage_texte.afficher(description_plus)
             comb_dragon = combat.combat(gameState, "dragon ancien")
-            if comb == -1:
+            if comb_dragon == -1:
                 res = -1
                 interface_fonctionne = False
-            elif comb == 0:
+            elif comb_dragon == 0:
                 print("Vous avez fuit ...")
             else : 
                 recompense_dragon = [

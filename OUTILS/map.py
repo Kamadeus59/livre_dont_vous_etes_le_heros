@@ -47,13 +47,13 @@ def move(gameState : dict ,originalTile) -> list:
         
         direction :str = input("Par où allez vous ?")
         validAnswer = True
-        if direction == "N" or direction=="n":
+        if direction == "Z" or direction=="z":
             Ydeplacement = -1
         elif direction == "S" or direction=="s":
             Ydeplacement = 1
-        elif direction == "E" or direction=="e":
+        elif direction == "D" or direction=="d":
             Xdeplacement = 1
-        elif direction == "O" or direction=="o":
+        elif direction == "Q" or direction=="q":
             Xdeplacement = -1
         else:
             validAnswer = False

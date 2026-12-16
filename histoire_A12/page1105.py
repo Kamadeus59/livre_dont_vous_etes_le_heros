@@ -5,10 +5,14 @@ def page1105(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
+    interface.interface([interface.dic_interface("Allez lui parler (P)", "Bleu clair", 100), *interface.interface_de_base()])
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = [
+        "Malgré le sable qui voltige autour de vous, vous observez une silhouette au loin.",
+        "Une femme est assis au milieu du désert.",
+        "On dirait qu'elle y a établi une sorte de campement"
+    ] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
 
@@ -25,8 +29,10 @@ def page1105(gameState: dict) -> int:
                 interface_fonctionne = False
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
+        elif action=="P" or action == "p":
+            personnages_non_joueurs.dialoguer_avec_PNJ("Cassiopeia", gameState)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface([interface.dic_interface("Observer autour de vous (O)", "Orange", 100), *interface.interface_de_base()])
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     
