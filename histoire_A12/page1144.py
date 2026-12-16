@@ -1,36 +1,35 @@
 
 from OUTILS.importation import * #Import toutes nos dépendances en une ligne. (voir fichier OUTILS/importation.py)
-
+import time
 def page1144(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = []
+    description = [
+        "Vous avez pris votre courage à deux mains et êtes entrés dans le trou.",
+        "Dedans vous vosu rendez compte que c'est un tunnel qui menne vers un endroit qui semble illuminé.",
+        "Plus vous avancez dans le chemin plus il fait chaud.",
+        "Au bout du tunnel, vous voyez une arme.",
+        "Elle brille et est entouré de feu.",
+        "Vous hésitez à la prendre."
+    ]
+    affichage_texte.afficher(description) #Afficher la narration
+    interface.interface([interface.dic_interface("Prendre l'arme (P)", "Rouge", 100), interface.dic_interface("Partir sans (Q)", "Vert", 100)])
+    action = str(input(strings.Input()))
+    if action == "P" or action == "p":
+        gameState["inventaire"][0] == "épée des flammes"
+        affichage_texte.afficher(["Vous obtenez l'épée des flammes.",
+                                  "Elle semble tellement parfaite...",
+                                  "Vous avez hate de l'utiliser en combat."])
+        time.sleep(2)
+        res = 1138
+    elif action == "Q" or action == "q":
+        affichage_texte.afficher(["Vous partez"])
+        res = 1138
+    else:
+        ascii_attention.choix_non_valide()
 
-    narrateur(gameState, description) #Afficher la narration
 
-    interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
-    if gameState["mort"]:
-        res = -1
-        interface_fonctionne=False
-    while interface_fonctionne:
-        action = str(input(strings.Input()))    #Récupérer le choix du joueur
-        if action == "I" or action == "i":          #Afficher l'inventaire
-            interface.ouvrir_inventaire(gameState)
-        elif action =="M" or action =="m":#Afficher la carte
-            interface.ouvrir_map(gameState)
-        elif action == "D" or action == "d":#Se déplacer sur la carte
-            res, deplacement_reussi = move(gameState,gameState["ID_map"])
-            if deplacement_reussi:
-                interface_fonctionne = False
-        elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
-            affichage_texte.afficher(description)
-        elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
-        else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
-            ascii_attention.choix_non_valide()
-    
     return res

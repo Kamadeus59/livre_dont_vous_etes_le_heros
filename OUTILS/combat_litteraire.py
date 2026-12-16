@@ -88,13 +88,37 @@ def biblio_mot_magique(longueur):
 
     return random.choice(dic_mot_magique[longueur])
 
+def nouvelle_facon(numero):
+    liste_incan = [
+        "Que les flammes de l'enfer s'ouvrent à moi et m'aident à carboniser mon ennemi",
+        "Que les cieux s'assombrissent et que la foudre divine s'abatte sur mon adversaire",
+        "Que les vents déchaînés emportent tout sur leur passage et déchirent les chairs de mon ennemi",
+        "Que les profondeurs de la terre engloutissent mon adversaire et l'écrasent sous leur poids",
+        "Que les eaux anciennes se déchaînent et submergent celui qui ose me défier",
+        "Que les ténèbres éternelles enveloppent mon ennemi et consument son âme",
+        "Que mille lames de glace transpercent celui qui se dresse devant moi",
+        "Que les flammes sacrées purifient cette terre de toute présence impure",
+        "Que les ombres de ce monde se lèvent et dévorent mon adversaire",
+        "Que la puissance des anciens dragons s'éveille en moi et réduise mon ennemi en cendres",
+        "Que les chaînes des enfers surgissent des profondeurs et emprisonnent mon adversaire",
+        "Que la lumière des astres perce les cieux et frappe mon ennemi de toute sa puissance",
+        "Que le sang des anciens rois réveille la puissance oubliée et anéantisse mon adversaire",
+        "Que le temps lui-même se fige et condamne mon ennemi à l'immobilité éternelle",
+        "Que les flammes du dragon primordial consument tout sur leur passage"
+    ]
+    return liste_incan[numero]
+
 def combat(longueur: int, timing: int):
-    texte = biblio_mot_magique(longueur)
+    if longueur > 15:
+        texte = nouvelle_facon(random.randint(0, 14))
+        timing = 15
+    else:
+        texte = biblio_mot_magique(longueur)
     debut = time.time()
     reponse = ""
     termine = False
 
-    print(f"Ecrivez {texte} rapidement !")
+    print(f"Ecrivez : '{texte}'")
 
     while time.time() - debut < timing and not termine:
         if msvcrt.kbhit(): #Regarde si une touche est préssée ( kbhit = keyboard hit = touche de clavier préssée )

@@ -5,13 +5,22 @@ def page1081(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = [
+        "Une momie vous attaque !"
+    ] #Description du lieu
 
+    combat_momie = combat.combat(gameState, "momie")
+    if combat_momie == -1:
+        res = -1
+    elif combat_momie == 0:
+        print("Pauvre momie, elle voulait juste un ami")
+    else : 
+        affichage_texte.afficher[("Vous lui arrachez une bandelette pour prouver votre victoire")]
+        gameState["inventaire"].append("Bandelette de momie")
     narrateur(gameState, description) #Afficher la narration
-
+    interface.interface()
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
         action = str(input(strings.Input()))    #Récupérer le choix du joueur

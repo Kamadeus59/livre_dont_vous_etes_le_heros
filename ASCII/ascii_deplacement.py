@@ -26,9 +26,9 @@ def afficher_directions():
     espace = 16
 
     # Création des quatre encadrés
-    nord = creer_encadre("↑ NORD (N)", largeur)
-    ouest = creer_encadre("← OUEST (O)", largeur)
-    est = creer_encadre("EST → (E)", largeur)
+    nord = creer_encadre("↑ NORD (Z)", largeur)
+    ouest = creer_encadre("← OUEST (Q)", largeur)
+    est = creer_encadre("EST → (D)", largeur)
     sud = creer_encadre("↓ SUD (S)", largeur)
 
     # Affichage du Nord

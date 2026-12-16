@@ -6,8 +6,7 @@ def page1110(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    options_d_interface = [interface.dic_interface("Parler au garde (G)", "Orange", 100), *interface.interface_de_base()]
-    interface.interface(options_d_interface) #Afficher l'interface par défaut
+     #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
     description : list = ["Vous arrivez à la porte nord de la ville. Un garde est devant l'entrée."] #Description du lieu
@@ -21,6 +20,8 @@ def page1110(gameState: dict) -> int:
     else:
         personnages_non_joueurs.dialoguer_avec_PNJ("Garde", gameState)
 
+    options_d_interface = [interface.dic_interface("Parler au garde (G)", "Orange", 100), *interface.interface_de_base()]
+    interface.interface(options_d_interface)
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
         action = str(input(strings.Input()))    #Récupérer le choix du joueur

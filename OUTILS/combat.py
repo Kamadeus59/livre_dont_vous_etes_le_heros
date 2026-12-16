@@ -35,11 +35,12 @@ def biblio_monstre(numéro : int): #généré par IA
         "orc": {"vie": 4, "damage": 3},
         "araignée géante": {"vie": 4, "damage": 4},
         "zombie": {"vie": 5, "damage": 3},
-        "golem de pierre": {"vie": 6, "damage": 4},
+        "liche": {"vie": 6, "damage": 4},
         "troll": {"vie": 7, "damage": 5},
-        "harpie": {"vie": 7, "damage": 5},
+        "momie": {"vie": 7, "damage": 5},
         "minotaure": {"vie": 8, "damage": 6},
-        "spectre": {"vie": 8, "damage": 7},
+        "Akali": {"vie" : 15, "damage" : 6},
+        "kraken": {"vie": 8, "damage": 7},
         "chevalier maudit": {"vie": 9, "damage": 7},
         "dragonnet": {"vie": 10, "damage": 8},
         "démon": {"vie": 12, "damage": 9},
@@ -60,10 +61,24 @@ def biblio_armes(armes):
         "la hache": ["3", "difficile"],
         "la hache des dieux": ["5", "difficile"],
         "la master sword" : ["5","facile"]
+        'épée en bois': ["1", "moyen"],
+        'épée en fer': ["2", "moyen"],
+        'gourdin': ["1", "facile"],
+        'trident':["3","moyen"],
+        'hache': ["3", "difficile"],
+        'kama et kunais' :['4', 'difficile'],
+        'hache des dieux':['5','difficile']
     }
     return dic_d_armes[armes]
 
 def coup_critique():
+    numero = random.randint(1, 16)
+    if numero == 1:
+        return True
+    return False
+
+
+def chance_attaque_surprise():
     numero = random.randint(1, 8)
     if numero == 1:
         return True
@@ -71,14 +86,13 @@ def coup_critique():
 
 
 def combat(gameState : dict, monstre : str) -> bool:
-    os.system("cls")
-
     monstre_a_combattre = biblio_monstre(monstre)
     vie_monstre = monstre_a_combattre["vie"]
     degats_monstre = monstre_a_combattre["damage"]
 
     choix = ""
     fuite = False
+    combo = 0
 
     while vie_monstre > 0 and choix != 3 and gameState["vie"] > 0 and fuite == False:
         resultat = 0
@@ -98,24 +112,31 @@ def combat(gameState : dict, monstre : str) -> bool:
         if choix == "1":
             arme_actuel = int(biblio_armes(gameState["inventaire"][0])[0])
             difficulté_arme = biblio_armes(gameState["inventaire"][0])[1]
+            if degats_monstre > 8:
+                difficulté_arme = "difficile"
             resultat = combat_epee.combat(gameState, difficulté_arme)
             if resultat == 1:
-                dmg = arme_actuel
+                combo += 1
+                dmg = arme_actuel*combo
             else:
                 dmg = 0
 
         # ATTAQUE MAGIQUE
         elif choix == "2":
-            longueur = random.randint(3, 15)
-            print("")
-            print("Votre incantation comprendra", longueur, "lettres")
-            print("")
-            time.sleep(1)
-            temps = random.randint(3, 5)
-            print("Vous disposez de", temps, "secondes pour écrire votre incantation")
-            print("")
-            time.sleep(2)
-            resultat = combat_litteraire.combat(longueur, temps)
+            if degats_monstre > 8:
+                print("Vous disposer de 15 secondes pour écrire la formule. Bonne chance.")
+                resultat = combat_litteraire.combat(16, 8)
+            else:
+                longueur = random.randint(3, 15)
+                print("")
+                print("Votre incantation comprendra", longueur, "lettres")
+                print("")
+                time.sleep(1)
+                temps = random.randint(3, 5)
+                print("Vous disposez de", temps, "secondes pour écrire votre incantation")
+                print("")
+                time.sleep(2)
+                resultat = combat_litteraire.combat(longueur, temps)
 
             if resultat == 1:
                 dmg = max(1, longueur - temps)
@@ -157,31 +178,38 @@ def combat(gameState : dict, monstre : str) -> bool:
 
             vie_monstre -= dmg
 
-            if vie_monstre > 0:
+            if vie_monstre > 0 and monstre != "Akali":
                 print("")
                 print("Le monstre a maintenant", vie_monstre, "points de vie")
+                print("")
+            elif vie_monstre > 0 and monstre == "Akali":
+                print("")
+                print("Akali a maintenant", vie_monstre, "points de vie")
                 print("")
 
         elif resultat != 0:
             print("")
             print("Votre attaque a échoué !")
+            combo = 0
 
         # ATTAQUE DU MONSTRE
-        if vie_monstre > 0 and resultat != 1 and resultat != 0:
-
+        if vie_monstre > 0 and resultat != 1 and resultat != 0 or chance_attaque_surprise():
+            if chance_attaque_surprise() and monstre != "Akali":
+                print("Le monstre vous attaque par surprise")
+            elif chance_attaque_surprise() and monstre == "Akali":
+                print("Akali vous attaque par surprise")
             gameState["vie"] -= degats_monstre
 
             print("")
-            print("LE MONSTRE VOUS INFLIGE", degats_monstre, "DÉGÂTS")
+            print("VOUS PRENEZ", degats_monstre, "DÉGÂTS")
             print("")
             print("Vous possédez", gameState["vie"], "points de vie")
             print("")
 
     # FIN DU COMBAT
     if vie_monstre <= 0:
-        if monstre != "roi des dragons":
-            affichage_texte.afficher([f"Le {monstre} est mort !"])
-        gameState["vie"] = 10
+        affichage_texte.afficher(["Vous avez gagner !"])
+        gameState["vie"] = gameState["vie_maximum"]
         res = "victoire"
 
     elif gameState["vie"] <= 0:

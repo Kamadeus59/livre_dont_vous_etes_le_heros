@@ -9,7 +9,8 @@ def menu() -> dict:
         "ID_map" : 1122, #l'id de la tuile sur laquelle on est. Départ : 1122 
         "lieux visités" :[],
         "vie" : 10,
-        "magie_débloquée" : False,
+        "vie_maximum" : 10,
+        "magie_débloquée" : True,
         "mort" : False
     }
     iteration_page = 1

@@ -5,7 +5,7 @@ def page1140(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
+    interface.interface([interface.dic_interface("Observer autour de vous (O)", "Bleu clair", 100), *interface.interface_de_base()])
     
     action : str = "" #Initialiser le choix de l'utilisateur
     description = [] #Description du lieu
@@ -25,8 +25,17 @@ def page1140(gameState: dict) -> int:
                 interface_fonctionne = False
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
+            affichage_texte.afficher([
+                "Vous voyez un oasis.",
+                "Enfin quelque chose pour vous divertir un minimum dans ce gigantesque désert.",
+                "En arrivant sur au niveau de l'oasis vous voyez une note planter sur le palmier.",
+                ""
+                "'Si vous lisez ça, sachez que le lac de lave regorge de secret et d'épée.'",
+                ""
+                "Sacré message." 
+            ])
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface([interface.dic_interface("Observer autour de vous (O)", "Blanc", 100), *interface.interface_de_base()])
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     
