@@ -6,7 +6,7 @@ def page1098(gameState: dict) -> int:
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
 
-    options_d_interface = [interface.dic_interface("Parler au Caillou (C)", "Gris", 35), *interface.interface_de_base()]
+    options_d_interface = [interface.dic_interface("Parler au Caillou (C)", "Gris", 100), *interface.interface_de_base()]
 
     
     action : str = "" #Initialiser le choix de l'utilisateur

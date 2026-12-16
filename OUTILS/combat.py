@@ -35,7 +35,7 @@ def biblio_monstre(numéro : int): #généré par IA
         "orc": {"vie": 4, "damage": 3},
         "araignée géante": {"vie": 4, "damage": 4},
         "zombie": {"vie": 5, "damage": 3},
-        "golem de pierre": {"vie": 6, "damage": 4},
+        "liche": {"vie": 6, "damage": 4},
         "troll": {"vie": 7, "damage": 5},
         "harpie": {"vie": 7, "damage": 5},
         "minotaure": {"vie": 8, "damage": 6},
@@ -63,14 +63,13 @@ def coup_critique():
 
 
 def combat(gameState : dict, monstre : str) -> bool:
-    os.system("cls")
-
     monstre_a_combattre = biblio_monstre(monstre)
     vie_monstre = monstre_a_combattre["vie"]
     degats_monstre = monstre_a_combattre["damage"]
 
     choix = ""
     fuite = False
+    combo = 0
 
     while vie_monstre > 0 and choix != 3 and gameState["vie"] > 0 and fuite == False:
         resultat = 0
@@ -92,7 +91,8 @@ def combat(gameState : dict, monstre : str) -> bool:
             difficulté_arme = biblio_armes(gameState["inventaire"][0])[1]
             resultat = combat_epee.combat(gameState, difficulté_arme)
             if resultat == 1:
-                dmg = arme_actuel
+                combo += 1
+                dmg = arme_actuel*combo
             else:
                 dmg = 0
 
@@ -156,6 +156,7 @@ def combat(gameState : dict, monstre : str) -> bool:
         elif resultat != 0:
             print("")
             print("Votre attaque a échoué !")
+            combo = 0
 
         # ATTAQUE DU MONSTRE
         if vie_monstre > 0 and resultat != 1 and resultat != 0:
@@ -171,7 +172,7 @@ def combat(gameState : dict, monstre : str) -> bool:
     # FIN DU COMBAT
     if vie_monstre <= 0:
         affichage_texte.afficher([f"Le {monstre} est mort !"])
-        gameState["vie"] = 10
+        gameState["vie"] = gameState["vie_maximum"]
         return True
 
     elif gameState["vie"] <= 0:
