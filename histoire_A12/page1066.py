@@ -1,20 +1,44 @@
 
 from OUTILS.importation import * #Import toutes nos dépendances en une ligne. (voir fichier OUTILS/importation.py)
-
+from time import sleep
 def page1066(gameState: dict) -> int:
-    res = -2 #Valeur par défaut de res
+    res : int = -2 #Valeur par défaut de res
     affichage_texte.afficher(["Vous êtes face au roi des dragons."])
-    res = combat.combat(gameState, "roi des dragons")
-    if res == "victoire":
-        affichage_texte.afficher(["Vous avez vaincu le roi des dragons !"])
-    if res == "fuite":
+    resultat:str = combat.combat(gameState, "roi des dragons")
+
+    if resultat == "fuite":
         affichage_texte.afficher(["Vous avez fui le combat contre le roi des dragons."])
         res = 1056
         gameState["position"] = (8, 5)
         gameState["ID_map"] = 1056
         gameState["vie"] = 10
-    if res == -1:
-        affichage_texte.afficher("Vous avez perdu contre le roi des dragons")
+    elif resultat == -1:
+        affichage_texte.afficher(["Vous avez perdu contre le roi des dragons"])
+        sleep(3)
+        res=-1
+    elif resultat == "victoire":
+        affichage_texte.afficher(["Vous avez vaincu le roi des dragons !"])
+        sleep(2)
+        affichage_texte.afficher(["Euuuh il se relève..."])
+        sleep(1)
+        affichage_texte.afficher(["Et il est très énervé !"])
+        sleep(1)
+        affichage_texte.afficher(["Il inflige désormais deux fois plus de dégats !"])
+        sleep(1)
+        resultat2 = combat.combat(gameState, "roi des dragons énervé")
+        if resultat2=="fuite":
+            affichage_texte.afficher(["Vous avez fui le combat contre le roi des dragons."])
+            res = 1056
+            gameState["position"] = (8, 5)
+            gameState["ID_map"] = 1056
+            gameState["vie"] = 10
+        elif resultat2 == -1:
+            affichage_texte.afficher(["Vous avez perdu contre le roi des dragons"])
+            sleep(3)
+            res=-1
+        elif resultat2 == "victoire":
+            affichage_texte.afficher(["Vous avez vaincu le roi des dragons !"])
+            res = 0
     return res
     """res = -2 #Valeur par défaut de res
 

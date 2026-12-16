@@ -47,26 +47,21 @@ def biblio_monstre(numéro : int): #généré par IA
         "hydre": {"vie": 14, "damage": 10},
         "dragon ancien": {"vie": 18, "damage": 13},
         "seigneur démoniaque": {"vie": 20, "damage": 15},
-        "roi des dragons": {"vie": 25, "damage": 10},
-        "roi des dragons énervé": {"vie": 25, "damage": 15}
+        "roi des dragons": {"vie": 25, "damage": 3},
+        "roi des dragons énervé": {"vie": 25, "damage": 4}
     }
     return dic_monstre[numéro]
 
 def biblio_armes(armes):
     dic_d_armes = {
-        "l'épée en bois": ["1", "difficile"],
-        "l'épée en fer": ["2", "moyen"],
-        "le gourdin": ["1", "facile"],
-        "le trident": ["3", "moyen"],
-        "la hache": ["3", "difficile"],
-        "la hache des dieux": ["5", "difficile"],
-        "la master sword" : ["5","facile"]
-        'épée en bois': ["1", "moyen"],
-        'épée en fer': ["2", "moyen"],
-        'gourdin': ["1", "facile"],
-        'trident':["3","moyen"],
-        'hache': ["3", "difficile"],
-        'kama et kunais' :['4', 'difficile'],
+        "épée en bois": ["1", "moyen"],
+        "épée en fer": ["2", "moyen"],
+        "gourdin": ["1", "facile"],
+        "trident": ["3", "moyen"],
+        "hache": ["3", "difficile"],
+        "hache des dieux": ["5", "difficile"],
+        "master sword" : ["5","facile"],
+        'kama et le kunais' :['4', 'difficile'],
         'hache des dieux':['5','difficile']
     }
     return dic_d_armes[armes]
@@ -208,7 +203,8 @@ def combat(gameState : dict, monstre : str) -> bool:
 
     # FIN DU COMBAT
     if vie_monstre <= 0:
-        affichage_texte.afficher(["Vous avez gagner !"])
+        if monstre != "roi des dragons":
+            affichage_texte.afficher(["Vous avez gagner !"])
         gameState["vie"] = gameState["vie_maximum"]
         res = "victoire"
 
