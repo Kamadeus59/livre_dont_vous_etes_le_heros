@@ -9,8 +9,7 @@ def page1069(gameState: dict) -> int:
     action : str = "" #Initialiser le choix de l'utilisateur
     description = ["Vous êtes au sud de la ville abandonnée.","Un grand tunnel sombre apparait devant vous, et semble mener à l'intérieur du cratère."] #Description du lieu
     options_d_interface = [interface.dic_interface("Rentrer dans le tunnel et combattre le roi des dragons (R)","Rouge",100),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]
-
-
+    
     narrateur(gameState, description) #Afficher la narration
     interface.interface(options_d_interface)#Afficher l'interface par défaut
 

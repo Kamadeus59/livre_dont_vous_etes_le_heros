@@ -8,9 +8,12 @@ def page1051(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = [
+        "Vous voyez une hydre dans la forêt."
+    ] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
+    interface.interface([interface.dic_interface("Attaquer l'Hydre (H)", "Vert", 100), *interface.interface_de_base()])
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -25,8 +28,18 @@ def page1051(gameState: dict) -> int:
                 interface_fonctionne = False
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
+        elif action=="H" or action=="h": #Si l'utilisateur appuie sur H : combat contre l'hydre
+            combat_hydre =combat.combat(gameState, "hydre")
+            if combat_hydre == -1:
+                res = -1
+                interface_fonctionne = False
+                affichage_texte.afficher(["Vous êtes mort."])
+            elif combat_hydre == "fuite":
+                affichage_texte.afficher(["Vous avez fui le combat contre l'hydre."])
+            else:
+                affichage_texte.afficher(["Vous avez vaincu l'hydre."])
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface([interface.dic_interface("Attaquer l'Hydre (H)", "Vert", 100), *interface.interface_de_base()])
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

@@ -28,17 +28,13 @@ def biblio_monstre(numéro : int): #généré par IA
     dic_monstre = {
         "goblin": {"vie": 1, "damage": 1},
         "slime": {"vie": 1, "damage": 1},
-        "rat géant": {"vie": 2, "damage": 1},
-        "chauve-souris": {"vie": 2, "damage": 2},
-        "squelette": {"vie": 3, "damage": 2},
-        "loup": {"vie": 3, "damage": 3},
+        "Loup-garou": {"vie": 3, "damage": 3},
         "orc": {"vie": 4, "damage": 3},
         "araignée géante": {"vie": 4, "damage": 4},
         "zombie": {"vie": 5, "damage": 3},
         "liche": {"vie": 6, "damage": 4},
         "troll": {"vie": 7, "damage": 5},
         "momie": {"vie": 7, "damage": 5},
-        "minotaure": {"vie": 8, "damage": 6},
         "Akali": {"vie" : 15, "damage" : 6},
         "kraken": {"vie": 8, "damage": 7},
         "chevalier maudit": {"vie": 9, "damage": 7},
@@ -59,10 +55,11 @@ def biblio_armes(armes):
         "gourdin": ["1", "facile"],
         "trident": ["3", "moyen"],
         "hache": ["3", "difficile"],
-        "hache des dieux": ["5", "difficile"],
-        "master sword" : ["5","facile"],
+        "master sword" : ["8","facile"],
         'kama et le kunais' :['4', 'difficile'],
-        'hache des dieux':['5','difficile']
+        'hache des dieux':['9','difficile'],
+        "Épée du lac de glace" : ["6", "difficile"],
+        "Épée des flammes" : ["6", "difficile"]
     }
     return dic_d_armes[armes]
 
@@ -107,7 +104,7 @@ def combat(gameState : dict, monstre : str) -> bool:
         if choix == "1":
             arme_actuel = int(biblio_armes(gameState["inventaire"][0])[0])
             difficulté_arme = biblio_armes(gameState["inventaire"][0])[1]
-            if degats_monstre > 8 or monstre == "roi des dragons" or monstre == "roi des dragons énervé":
+            if degats_monstre > 8 or monstre == "roi des dragons" or monstre == "roi des dragons énervé" and gameState["inventaire"][0] != "master sword":
                 difficulté_arme = "difficile"
             resultat = combat_epee.combat(gameState, difficulté_arme)
             if resultat == 1:
@@ -211,6 +208,5 @@ def combat(gameState : dict, monstre : str) -> bool:
         res = "victoire"
 
     elif gameState["vie"] <= 0:
-        print("Vous êtes mort ...")
         res = -1
     return res

@@ -303,7 +303,102 @@ PNJ_dialogues : dict = {
         "1" : ["Un jour, je serais le plus grand de tout les dragons !",
                ["Mais oui j'y crois ...", "quit"]
                ]
-    }
+    },
+    "Plaki" : {
+    "nom" : "Plaki",
+    "introduction" : [
+        "Bonjour, je suis Plaki, le maître de ce précieux bijou.",
+        ["Enchanté, maître Plaki.", "1"],
+        ["Pourquoi es-tu le maître de ce bijou ?", "2"]
+    ],
+    "1" : [
+        "Bienvenue dans mon domaine, aventurier. Je suis celui qui détient les connaissances sur ce bijou.",
+        ["Depuis combien de temps possèdes-tu ce bijou ?", "3"]
+    ],
+    "2" : [
+        "Je suis le maître de ce bijou depuis des siècles. J'en connais chaque secret et chaque pouvoir.",
+        ["Quels secrets renferme-t-il ?", "3"]
+    ],
+    "3" : [
+        "Ce bijou renferme un pouvoir exceptionnel, mais son histoire est bien plus mystérieuse que tu ne le penses...",
+        ["Raconte-moi son histoire !", "4"]
+    ]
+    },
+    "Nunu" : {
+        "nom" : "Nunu",
+        "introduction" : [
+            "Salut ! Je suis Nunu, et voici Willump ! La plus gentille boule de poil que tu puisses rencontrer !",
+            ["Salut Nunu ! Enchanté de te rencontrer.", "1"],
+            ["Wow, Willump est énorme ! Comment est-ce que tu fais pour le contrôler ?", "2"]
+        ],
+        "1" : ["Toi aussi tu es perdu ?",
+               ["Oui, un peu...", "3"],
+               ["Non, je suis juste curieux de savoir ce qui se passe ici.", "4"]
+        ],
+        "2" : ["Willump est mon compagnon fidèle. Il m'aide à explorer le monde et à protéger les habitants.",
+               ["C'est incroyable ! Vous devez être un duo redoutable.", "1"]],
+        "3" : ["Hahahahaha on est trois...", ["Oh mince ...", "4"]],
+        "4" : ["Si tu pouvais m'aider. J'avais une quête mais j'ai completement oublié ce que c'était. Mon seul indice était qu'elle était au nord est.",
+               ["Ne t'inquiète pas, je vais t'aider. Pour sortir d'ici. va vers l'ouest pendant 2/3kilomètres, tu devrais tomber sur un village dans les bois. Pour ta quête je vais m'en occuper.", "7"]],
+    },
+    "Sage": { #Faite par IA
+    "nom": "Sage",
+    "introduction": [
+        "Approche, voyageur. Je ressens en toi une force certaine... mais aussi une agitation qui trouble ton esprit.",
+        ["Qui êtes-vous ?", "1"],
+        ["Je suis déjà assez fort pour me défendre.", "2"],
+        ["Que voulez-vous dire par agitation ?", "3"]
+    ],
+    "1": [
+        "Je suis Sage. J'ai consacré ma vie à comprendre l'équilibre entre le corps et l'esprit. Et toi, jeune voyageur, que cherches-tu réellement ?",
+        ["Je veux devenir plus fort.", "4"],
+        ["Je veux accomplir mon destin.", "5"]
+    ],
+    "2": [
+        "La confiance est une qualité précieuse. Mais l'excès de confiance est le premier pas vers la chute. La force ne se mesure pas uniquement à ce que tu peux détruire.",
+        ["Alors comment mesurer ma force ?", "4"],
+        ["Je n'ai pas besoin de leçons.", "6"]
+    ],
+    "3": [
+        "Ton esprit semble toujours courir vers le prochain combat, la prochaine victoire, le prochain obstacle. Mais dis-moi... sais-tu seulement rester immobile lorsque tout autour de toi s'effondre ?",
+        ["Je ne sais pas vraiment...", "7"],
+        ["Je n'ai pas le temps de réfléchir.", "6"]
+    ],
+    "4": [
+        "Alors écoute attentivement. Un guerrier qui ne maîtrise pas ses émotions devient prisonnier de ses propres réactions. Apprends à observer avant d'agir, à respirer avant de répondre et à réfléchir avant de frapper.",
+        ["Comment puis-je apprendre cela ?", "7"]
+    ],
+    "5": [
+        "Un destin ne se conquiert pas dans la précipitation. Chaque pas compte, même ceux qui semblent insignifiants. Si tu souhaites aller loin, tu dois d'abord apprendre à te connaître.",
+        ["Et comment faire ?", "7"]
+    ],
+    "6": [
+        "Je comprends. Tu crois que la force consiste à ne jamais douter. Mais sache ceci : reconnaître ses faiblesses demande parfois plus de courage que d'affronter un ennemi.",
+        ["Je... n'avais jamais vu les choses ainsi.", "4"],
+        ["Je préfère apprendre par moi-même.", "quit"]
+    ],
+    "7": [
+        "Ferme les yeux un instant. Inspire lentement... puis expire. Ne cherche pas à chasser tes pensées. Laisse-les passer sans les laisser te contrôler.",
+        ["Je me sens plus calme.", "8"],
+        ["Je n'arrive pas à faire le vide.", "9"]
+    ],
+    "8": [
+        "Bien. Tu viens de comprendre une chose essentielle : le calme n'est pas l'absence de peur ou de colère. C'est la capacité à ne pas leur laisser décider à ta place.",
+        ["Et cela me rendra plus fort ?", "10"]
+    ],
+    "9": [
+        "C'est normal. La maîtrise de soi ne s'obtient pas en un instant. Ne sois pas dur envers toi-même. Chaque tentative est un progrès, chaque échec une occasion de mieux te comprendre.",
+        ["Je vais continuer à essayer.", "10"]
+    ],
+    "10": [
+        "Alors retiens ces paroles, voyageur. Lorsque ton adversaire cherchera à te faire perdre patience, reste maître de ton esprit. Lorsque la peur te fera hésiter, avance avec lucidité. Et lorsque tu tomberas, relève-toi sans laisser la rancœur guider tes pas.",
+        ["Je comprends maintenant. Je deviendrai plus fort, sans perdre le contrôle de moi-même.", "11"]
+    ],
+    "11": [
+        "Voilà. Tu n'as pas besoin de devenir quelqu'un d'autre pour devenir puissant. Renforce ton corps, affine ton esprit et protège la paix que tu viens de trouver. La véritable maîtrise commence lorsque tu n'as plus besoin de prouver ta force à qui que ce soit.",
+        ["Merci Sage. Je n'oublierai pas vos enseignements.", "quit"]
+    ]
+},
 } | personnages_par_ia.get()
 
 

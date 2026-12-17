@@ -1,6 +1,5 @@
 
 from OUTILS.map import *
-from OUTILS import interface
 from OUTILS.personnages_non_joueurs import dialoguer_avec_PNJ
 
 import os

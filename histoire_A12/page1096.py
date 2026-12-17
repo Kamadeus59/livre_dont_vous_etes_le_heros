@@ -5,7 +5,6 @@ def page1096(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface([interface.dic_interface("Lui parler (P)", "Orange", 100), *interface.interface_de_base()])
     
     action : str = "" #Initialiser le choix de l'utilisateur
     description = [
@@ -16,6 +15,7 @@ def page1096(gameState: dict) -> int:
     ] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
+    interface.interface([interface.dic_interface("Lui parler (P)", "Orange", 100), *interface.interface_de_base()])
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -36,7 +36,7 @@ def page1096(gameState: dict) -> int:
             if combat_Smolder == -1:
                 res = -1
                 interface_fonctionne = False
-            elif combat_Smolder == 0:
+            elif combat_Smolder == "fuite":
                 affichage_texte.afficher(["le dragonnet est déçu ..."])
             else:
                 affichage_texte.afficher(["Il semble avoir retrouver la parole..."])

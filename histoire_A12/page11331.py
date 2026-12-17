@@ -31,11 +31,17 @@ def page11331(gameState: dict) -> int:
         elif action=="p" or action=="P":
             personnages_non_joueurs.dialoguer_avec_PNJ("Mage", gameState)
             time.sleep(2)
-            combat.combat(gameState, "goblin")
-            affichage_texte.afficher(["Après ce combat d'anthologie, vous maitrisez la magie ! Prochaine étape : la ville du nord est !"])
-            gameState["magie_débloquée"] = True
-            res = 1133
-            interface_fonctionne = False
+            combat_goblin = combat.combat(gameState, "goblin")
+            if combat_goblin == -1:
+                res = -1
+                interface_fonctionne = False
+            elif combat_goblin == "fuite":
+                print("Vous avez fuit ...")
+            else:
+                affichage_texte.afficher(["Après ce combat d'anthologie, vous maitrisez la magie ! Prochaine étape : la ville du nord est !"])
+                gameState["magie_débloquée"] = True
+                res = 1133
+                interface_fonctionne = False
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

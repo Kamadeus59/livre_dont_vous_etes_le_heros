@@ -14,7 +14,7 @@ def page1081(gameState: dict) -> int:
     combat_momie = combat.combat(gameState, "momie")
     if combat_momie == -1:
         res = -1
-    elif combat_momie == 0:
+    elif combat_momie == "fuite":
         print("Pauvre momie, elle voulait juste un ami")
     else : 
         affichage_texte.afficher[("Vous lui arrachez une bandelette pour prouver votre victoire")]

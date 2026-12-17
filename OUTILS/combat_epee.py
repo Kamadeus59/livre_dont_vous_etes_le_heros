@@ -1,5 +1,5 @@
 import time
-import msvcrt
+import msvcrt #autorisé par le professeur
 from OUTILS import affichage_texte
 import os
 import random
@@ -51,9 +51,9 @@ def combat(gameState, type):
         termine = False
         debut = time.time()
         while i < longueur and not termine:
-            if msvcrt.kbhit():
-                touche = msvcrt.getwch()
-                if touche == "\r":
+            if msvcrt.kbhit(): #Verifie si une touche est appuyée
+                touche = msvcrt.getwch() #Récupère la touche appuyée
+                if touche == "\r": #Si la touche est entrée : on termine l'affichage
                     termine = True
             if time.time() - debut >= dic_temps[type][temps]:
 

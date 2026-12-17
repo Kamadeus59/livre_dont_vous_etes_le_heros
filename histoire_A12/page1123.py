@@ -6,7 +6,7 @@ def page1123(gameState: dict) -> int:
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
     options_d_interface = [interface.dic_interface("Parler au garde (G)", "Orange", 100), *interface.interface_de_base()]
-    interface.interface(options_d_interface) #Afficher l'interface par défaut
+    #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
     description : list = ["Vous arrivez à la porte nord de la ville. Un garde est devant l'entrée."] #Description du lieu
@@ -19,7 +19,7 @@ def page1123(gameState: dict) -> int:
         personnages_non_joueurs.dialoguer_avec_PNJ("Garde avant magie", gameState)
     else:
         personnages_non_joueurs.dialoguer_avec_PNJ("Garde", gameState)
-
+    interface.interface(options_d_interface) 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
         action = str(input(strings.Input()))    #Récupérer le choix du joueur
@@ -29,7 +29,10 @@ def page1123(gameState: dict) -> int:
             interface.ouvrir_map(gameState)
         elif action == "D" or action == "d":#Se déplacer sur la carte
             res, deplacement_reussi = move(gameState,gameState["ID_map"])
-            if deplacement_reussi:
+            if res == 1098 or res == 1111 and gameState["magie_débloquée"] == False:
+                affichage_texte.afficher(["Vous ne pouvez pas sortir de la ville pour l'instant."])
+                gameState["position"] = gameState["ancienne position"]
+            elif deplacement_reussi:
                 interface_fonctionne = False
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)

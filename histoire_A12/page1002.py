@@ -4,13 +4,16 @@ from OUTILS.importation import * #Import toutes nos dépendances en une ligne. (
 def page1002(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
-    os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
+    os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
+    description = [
+        "Vous êtes enfoncés dans la fôret.",
+        "Vous apercevez un autel de quartz."
+    ] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
+    interface.interface([interface.dic_interface("Aller vers l'autel, (A)", "Orange", 100), *interface.interface_de_base()])
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
@@ -26,7 +29,10 @@ def page1002(gameState: dict) -> int:
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface([interface.dic_interface("Aller vers l'autel, (A)", "Orange", 100), *interface.interface_de_base()])
+        elif action=="A" or action=="a": #Si l'utilisateur appuie sur A : aller vers l'autel
+            res = 10021
+            interface_fonctionne = False
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

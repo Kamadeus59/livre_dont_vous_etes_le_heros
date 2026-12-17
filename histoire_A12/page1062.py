@@ -5,13 +5,25 @@ def page1062(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
-
+    description = [
+        "Vous êtes dans la forêt, vous décidez de monter sur les arbres.",
+        "Après avoir fait quelques pas, vous glissez et tombez."
+        "Cependant, vous êtes tombé dans de l'eau, annulant tout dégats de chute possibles",
+        "Vous n'avez pas le temps de vous remettre de vos émotions qu'un loup-garou vous attaque.",
+    ] #Description du lieu
+    interface.interface()
     narrateur(gameState, description) #Afficher la narration
-
+    combat_loup = combat.combat(gameState, "Loup-garou")
+    if combat_loup == -1:
+        res = -1
+        interface_fonctionne = False
+        affichage_texte.afficher(["Vous êtes mort."])
+    elif combat_loup == "fuite":
+        affichage_texte.afficher(["Vous avez fui le combat contre le loup-garou."])
+    else:
+        affichage_texte.afficher(["Vous avez vaincu le loup-garou."])
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
         action = str(input(strings.Input()))    #Récupérer le choix du joueur

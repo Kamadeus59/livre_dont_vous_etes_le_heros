@@ -16,7 +16,7 @@ def combat(gameState, texte : str, timing : int):
         return 2 '''
 
 import time
-import msvcrt
+import msvcrt #autorisé par le professeur
 import random
 def biblio_mot_magique(longueur):
     dic_mot_magique = {
