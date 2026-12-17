@@ -5,13 +5,12 @@ def page1037(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface([{"texte" : "Boulangerie (B)", "couleur" : "Bleu", "largeur" : 35},interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]) #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
     description = ["Vous êtes au centre du village.","Il y a une boulangerie."] #Description du lieu
 
     narrateur(gameState, description) #Afficher la narration
-
+    interface.interface([{"texte" : "Boulangerie (B)", "couleur" : "Bleu", "largeur" : 35},interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()])
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.
     while interface_fonctionne:
         action = str(input(strings.Input()))    #Récupérer le choix du joueur
@@ -26,11 +25,10 @@ def page1037(gameState: dict) -> int:
         elif action=="o": #Si l'utilisateur appuie sur o : observation : décrir les alentours.
             affichage_texte.afficher(description)
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
-            interface.interface()
+            interface.interface([{"texte" : "Boulangerie (B)", "couleur" : "Bleu", "largeur" : 35},interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()])        
         elif action =="b" or action =="B":
             res = 10371
             interface_fonctionne = False
-
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

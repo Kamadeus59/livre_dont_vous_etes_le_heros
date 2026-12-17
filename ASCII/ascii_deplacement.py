@@ -1,11 +1,11 @@
-import re
+import re #autorisé par le professeur
 
 def creer_encadre(texte : str, largeur : int):
     '''
     Crée un encadré ASCII autour du texte donné avec la largeur spécifiée.
     '''
     # Généré par IA 
-    texte_visible = re.sub(r'\033\[[0-9;]*m', '', texte)
+    texte_visible = re.sub(r'\033\[[0-9;]*m', '', texte) #Permet de retirer les codes ANSI du texte pour calculer correctement la largeur. (Sinon ça prend les \033 comme si c'était des caractères visibles)
     espaces = largeur - 2 - len(texte_visible)
 
     gauche = espaces // 2

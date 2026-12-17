@@ -37,7 +37,7 @@ def page1112(gameState: dict) -> int:
             combat_akali = combat.combat(gameState, "Akali")
             if combat_akali == -1:
                 affichage_texte.afficher(["Reviens me voir quand tu pourras m'oposer un peu de résistance"])
-            elif combat_akali == 0:
+            elif combat_akali == "fuite":
                 affichage_texte.afficher(["Vous avez osez fuir devant cette ennemi, malheureusement pour vous c'est une assassine de renom, elle vous a donc tuer dans votre fuite."])
                 res = -1
                 interface_fonctionne = False

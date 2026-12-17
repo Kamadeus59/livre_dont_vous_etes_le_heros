@@ -5,7 +5,6 @@ def page1070(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
     description : str = ["Vous êtes au sud est de la ville abandonnée.","Un grand tunnel sombre apparait devant vous, et semble mener à l'intérieur du cratère.", "Autour de vous : ","Un aventurier en train de fouiller les ruines."] #Description du lieu

@@ -33,7 +33,9 @@ def page1125(gameState: dict) -> int:
             res = combat.combat(gameState, "orc")
             if res == -1:
                 interface_fonctionne = False
-            if res =="victoire":
+            elif res == "fuite":
+                print("Vous avez fuit ...")
+            else:
                 options_d_interface = [interface.dic_interface("Observer les alentours (o)", "Vert", 35),*interface.interface_de_base()]
                 description = [] #Description du lieu
 

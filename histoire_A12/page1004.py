@@ -5,11 +5,16 @@ def page1004(gameState: dict) -> int:
     res = -2 #Valeur par défaut de res
 
     os.system("cls") #Permet de faire une s�paration entre l'introduction et le d�but de la partie
-    interface.interface() #Afficher l'interface par défaut
+     #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    description = [] #Description du lieu
-
+    description = [
+        "Dans cette partie de la montagne enneigée, une Toundra fait rage.",
+        "Le vent souffle fort et la neige tombe en rafales.",
+        "Vous êtes seul dans ce paysage hostile",
+        "Vous voulez vous réchauffer et vous abriter, mais il n'y a rien à l'horizon.",
+    ] #Description du lieu
+    interface.interface()
     narrateur(gameState, description) #Afficher la narration
 
     interface_fonctionne = True #Si cette variable est True : On reste sur cette page. Sinon : on passe à la prochaine.

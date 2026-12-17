@@ -45,7 +45,7 @@ def page1097(gameState: dict) -> int:
             if comb_dragon == -1:
                 res = -1
                 interface_fonctionne = False
-            elif comb_dragon == 0:
+            elif comb_dragon == "fuite":
                 print("Vous avez fuit ...")
             else : 
                 recompense_dragon = [
@@ -67,8 +67,8 @@ def page1097(gameState: dict) -> int:
             if comb == -1:
                 res = -1
                 interface_fonctionne = False
-            elif comb == 0:
-                print("Vous n'obtenez rien")
+            elif comb == "fuite":
+                print("Vous avez fuit ...")
             else:
                 recompense_liche = [
                     "",
