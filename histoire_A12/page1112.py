@@ -46,7 +46,7 @@ def page1112(gameState: dict) -> int:
                                          "Voulez vous récupérer ses armes ? Y/N"])
                 demande = input("")
                 if demande == "Y":
-                    gameState["inventaire"][0] = "kama et kunais"
+                    gameState["inventaire"][0] = "kama et le kunais"
                 elif demande == "N":
                     print("Vous pouvez avancer")
                 else:

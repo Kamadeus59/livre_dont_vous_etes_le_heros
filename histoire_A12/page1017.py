@@ -8,7 +8,7 @@ def page1017(gameState: dict) -> int:
     interface.interface() #Afficher l'interface par défaut
     
     action : str = "" #Initialiser le choix de l'utilisateur
-    arme : str = "la hache"
+    arme : str = "hache"
     infos_arme = combat.biblio_armes(arme)
     description = ["Autour de vous :","Des arbres enneigés, un grand ciel bleu.","Vous voyez une hache abandonnée dans la neige.",f"dégats : {combat.biblio_armes(arme)[0]}",f"difficulté : {combat.biblio_armes(arme)[1]}"] #Description du lieu
     options_d_interface = [interface.dic_interface(f"Ramasser {arme} et jeter {gameState['inventaire'][0]} (R)", "Bleu", 100),interface.dic_interface("Observer les alentours (o)", "Vert",35), *interface.interface_de_base()]

@@ -30,7 +30,7 @@ def page10371(gameState: dict) -> int:
             if deplacement_reussi:
                 interface_fonctionne = False
         elif action == "B" or action == "b":
-            res = nom_page_courante(gameState)[:-1]
+            res = 1037
             interface_fonctionne = False
         elif action=="":#Si l'utilisateur appuie juste sur entrée : réafficher l'interface
             interface.interface(options_d_interface)#Afficher l'interface par défaut
