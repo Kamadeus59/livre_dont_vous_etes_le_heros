@@ -231,7 +231,7 @@ PNJ_dialogues : dict = {
              ["Je m'en souviendrai","quit"]]
     },
     "Aventurier":{
-        "nom":"Rémi Bernard",
+        "nom":"Aventurier",
         "introduction":["Que viens-tu faire par ici, si proche du roi des dragons",
                         ["Du roi des dragons ?","1"],
                         ["Je viens arracher le roi des dragons","2"],
