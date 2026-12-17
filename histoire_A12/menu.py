@@ -10,7 +10,7 @@ def menu() -> dict:
         "lieux visités" :[],
         "vie" : 10,
         "vie_maximum" : 10,
-        "magie_débloquée" : True,
+        "magie_débloquée" : False,
         "mort" : False
     }
     iteration_page = 1

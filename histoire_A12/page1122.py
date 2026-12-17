@@ -9,27 +9,27 @@ def page1122(gameState: dict) -> int:
     action : str = "" #Initialiser le choix de l'utilisateur    
     X = gameState["position"][0]
     Y = gameState["position"][1]
-    if gameState["lieux visités"][Y][X]=="inconnu": # si le lieux est inconnu, afficher la description. (Juste la première fois)
+    if gameState["lieux visités"][Y][X]=="inconnu": # si le lieu est inconnu, afficher la description. (Juste la première fois)
         description = [
                     "",
                     "\033[3mQu'est-ce que ? ...\033[0m",
                     "",
                     "Vous regardez autour de vous.",
-                    "Un marché pullule, des passants viennent de tous les côtés, une joie de vivre se fait resentir.",
-                    "Mais vous n'êtes pas dans le même état d'esprit, vous ne comprenez pas ce qu'il vient d'arriver.",
-                    "Vous ne comprenez pas où vous êtes; plus le temps passe, plus vous perdez de souvenir.",
-                    "Vous flanchez, posez un genou à terre, et un relan s'empare de vous.",
+                    "Un marché pullule, des passants viennent de tous les côtés, une joie de vivre se fait ressentir.",
+                    "Mais vous n'êtes pas dans le même état d'esprit, vous ne comprenez pas ce qui vient d'arriver.",
+                    "Vous ne comprenez pas où vous êtes ; plus le temps passe, plus vous perdez de souvenirs.",
+                    "Vous flanchez, posez un genou à terre, et un relent s'empare de vous.",
                     "Les passants ne vous remarquent même pas, vous n'êtes qu'un simple point de couleur dans leur champ de vision.",
-                    "Vous arrivez peu à peu à reprendre vos esprits",
+                    "Vous arrivez peu à peu à reprendre vos esprits.",
                     "",
                     "\033[3mOù suis-je ?\033[0m",
                     "",
                     "Cet endroit ne ressemble en rien à ce que vous connaissiez",
-                    "Tout cela vous parait tellement iréel.",
+                    "Tout cela vous parait tellement irréel.",
                     "Vous parvenez à utiliser les restes de force qu'il vous reste pour analyser votre environnement.",
-                    "Il fait nuit. La lune est déjà haute dans le ciel, certains marchand commencent à faire baggages.",
+                    "Il fait nuit. La lune est déjà haute dans le ciel, certains marchand commencent à faire leurs bagages.",
                     "Un panneau attire votre attention, une auberge, juste devant vous.",
-                    "Mais devez vous y aller maintenant, ou vous renseignez sur cette endroit avant ?",
+                    "Mais devez-vous y aller maintenant, ou vous renseigner sur cet endroit avant ?",
                 ]#Description du lieu
         affichage_texte.afficher(description)
         gameState["lieux visités"][Y][X]="connu"
@@ -64,11 +64,6 @@ def page1122(gameState: dict) -> int:
             ]
             affichage_texte.afficher(action)
             personnages_non_joueurs.dialoguer_avec_PNJ("John",gameState)
-        elif action=="tp": #A SUPPRIMER88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888
-            X = int(input("x"))
-            Y = int(input("y"))
-            gameState["position"] = (X,Y)
-            res = gameState["map"][Y][X]
         else:#Si l'utilisateur se trompe de touche : on affiche le ASCII choix_non_valide
             ascii_attention.choix_non_valide()
     

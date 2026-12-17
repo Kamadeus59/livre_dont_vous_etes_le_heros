@@ -107,7 +107,7 @@ def narrateur(gameState, description):
         6 : "une ville",
         4 : "un désert",
         1 : "une région volcanique dangereuse !",
-        5 : "un pont ou un cratère",
+        5 : "un pont",
         7 : "une rivière",
 
     }
@@ -119,7 +119,7 @@ def narrateur(gameState, description):
         6 : "la ville",
         4 : "le désert",
         1 : "la région volcanique dangereuse",
-        5 : "le pont ou le cratère",
+        5 : "le pont",
         7 : "la rivière"
     }
 

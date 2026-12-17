@@ -39,6 +39,7 @@ def page11331(gameState: dict) -> int:
                 print("Vous avez fuit ...")
             else:
                 affichage_texte.afficher(["Après ce combat d'anthologie, vous maitrisez la magie ! Prochaine étape : la ville du nord est !"])
+                time.sleep(4)
                 gameState["magie_débloquée"] = True
                 res = 1133
                 interface_fonctionne = False
